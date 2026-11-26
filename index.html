@@ -1,0 +1,2836 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>屋企人網絡安全與電郵升級指南 | Family Cyber Security Guide</title>
+  <style>
+    /* ==========================================================================
+       1. Design Tokens & Base Styles (100% Offline, Mobile-First, zh-HK Optimized)
+       ========================================================================== */
+    :root {
+      --bg-page: #f6f8fc;
+      --bg-card: #ffffff;
+      --bg-soft: #eef2ff;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --border-subtle: #e2e8f0;
+
+      /* Joyful, High-Contrast Accent Palette */
+      --purple-600: #6d28d9;
+      --purple-100: #ede9fe;
+      --purple-50: #f5f3ff;
+
+      --teal-600: #0d9488;
+      --teal-100: #ccfbf1;
+      --teal-50: #f0fdfa;
+
+      --orange-600: #ea580c;
+      --orange-100: #ffedd5;
+      --orange-50: #fff7ed;
+
+      --rose-600: #e11d48;
+      --rose-100: #ffe4e6;
+      --rose-50: #fff1f2;
+
+      --amber-600: #d97706;
+      --amber-100: #fef3c7;
+      --amber-50: #fffbeb;
+
+      --blue-600: #2563eb;
+      --blue-100: #dbeafe;
+      --blue-50: #eff6ff;
+
+      --emerald-600: #059669;
+      --emerald-100: #d1fae5;
+      --emerald-50: #ecfdf5;
+
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-pill: 9999px;
+
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 18px 35px -10px rgba(37, 99, 235, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 86px;
+    }
+
+    body {
+      font-family: "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Typography Helpers */
+    h1, h2, h3, h4 {
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+
+    .en-badge {
+      display: inline-block;
+      font-size: 0.78em;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: rgba(15, 23, 42, 0.07);
+      color: var(--text-muted);
+      vertical-align: middle;
+      margin-left: 4px;
+      letter-spacing: 0;
+    }
+
+    .code-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      word-break: break-all;
+    }
+
+    /* ==========================================================================
+       2. Sticky Top Navigation Bar
+       ========================================================================== */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 16px;
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--purple-600);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding: 2px 0;
+    }
+
+    .nav-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 13px;
+      border-radius: var(--radius-pill);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: #f1f5f9;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .nav-pill:hover,
+    .nav-pill:focus-visible {
+      background: var(--purple-100);
+      color: var(--purple-600);
+      transform: translateY(-1px);
+    }
+
+    .nav-progress-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, var(--emerald-600), #0d9488);
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+      text-decoration: none;
+      box-shadow: 0 3px 10px rgba(5, 150, 105, 0.25);
+    }
+
+    /* ==========================================================================
+       3. Hero Section
+       ========================================================================== */
+    .hero {
+      padding: 36px 0 28px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 52%, #0d9488 100%);
+      color: #ffffff;
+      border-radius: var(--radius-xl);
+      padding: 32px 24px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0) 70%);
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.75rem, 4vw, 2.55rem);
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .hero-sub-en {
+      font-size: 0.98rem;
+      font-weight: 600;
+      opacity: 0.9;
+      margin-bottom: 16px;
+      letter-spacing: 0.01em;
+    }
+
+    .hero p {
+      font-size: 1.03rem;
+      opacity: 0.96;
+      max-width: 620px;
+      margin-bottom: 20px;
+    }
+
+    .hero-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hero-chip {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.9rem;
+      font-weight: 700;
+      backdrop-filter: blur(4px);
+    }
+
+    .hero-illustration {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-illustration svg {
+      width: 100%;
+      max-width: 300px;
+      height: auto;
+      filter: drop-shadow(0 12px 24px rgba(15, 23, 42, 0.22));
+    }
+
+    /* ==========================================================================
+       4. Section Layout & Common Cards
+       ========================================================================== */
+    section.guide-section {
+      padding: 36px 0;
+    }
+
+    .section-header {
+      margin-bottom: 24px;
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 10px;
+    }
+
+    .kicker-rose { background: var(--rose-100); color: var(--rose-600); }
+    .kicker-purple { background: var(--purple-100); color: var(--purple-600); }
+    .kicker-amber { background: var(--amber-100); color: var(--amber-600); }
+    .kicker-teal { background: var(--teal-100); color: var(--teal-600); }
+    .kicker-blue { background: var(--blue-100); color: var(--blue-600); }
+
+    .section-header h2 {
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      font-weight: 900;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      max-width: 760px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* ==========================================================================
+       5. Section 1: 5 Everyday Threats + Cookie Hijack Golden Rules
+       ========================================================================== */
+    .threats-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .threat-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 2px solid var(--border-subtle);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .threat-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .threat-card.t-1 { border-top: 6px solid #f43f5e; }
+    .threat-card.t-2 { border-top: 6px solid #f97316; }
+    .threat-card.t-3 { border-top: 6px solid #eab308; }
+    .threat-card.t-4 { border-top: 6px solid #8b5cf6; }
+    .threat-card.t-5 { border-top: 6px solid #06b6d4; }
+
+    .threat-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .threat-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1rem;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .t-1 .threat-num { background: #f43f5e; }
+    .t-2 .threat-num { background: #f97316; }
+    .t-3 .threat-num { background: #ca8a04; }
+    .t-4 .threat-num { background: #8b5cf6; }
+    .t-5 .threat-num { background: #0891b2; }
+
+    .threat-card h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .threat-svg-box {
+      background: #f8fafc;
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border: 1.5px dashed #cbd5e1;
+      width: 100%;
+    }
+
+    .threat-svg-box svg {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Full-Width Responsive Diagram 1: Cookie Hijacking 3-Step Flow */
+    .cookie-flow {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .cookie-step {
+      flex: 1;
+      border-radius: 16px;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 8px;
+      border: 2.5px solid transparent;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    .cookie-step.cs-1 {
+      background: #ecfdf5;
+      border-color: #10b981;
+      color: #065f46;
+    }
+
+    .cookie-step.cs-2 {
+      background: #cffafe;
+      border-color: #06b6d4;
+      color: #155e75;
+    }
+
+    .cookie-step.cs-3 {
+      background: #fff1f2;
+      border-color: #f43f5e;
+      color: #9f1239;
+    }
+
+    .cookie-step-title {
+      font-size: 1.08rem;
+      font-weight: 900;
+      line-height: 1.3;
+    }
+
+    .cookie-pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #0891b2;
+      color: #ffffff;
+      font-size: 0.96rem;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 3px 8px rgba(8, 145, 178, 0.25);
+    }
+
+    .cookie-step-desc {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: #334155;
+    }
+
+    .cookie-step-alert {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #e11d48;
+    }
+
+    .flow-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      padding: 2px;
+    }
+
+    .flow-arrow svg {
+      width: 34px;
+      height: 34px;
+      transform: rotate(90deg);
+      transition: transform 0.2s ease;
+    }
+
+    /* Full-Width Responsive Diagram 2: 3-Tier Email Architecture */
+    .arch-flow {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+    }
+
+    .arch-tier {
+      flex: 1;
+      border-radius: 20px;
+      padding: 22px 20px;
+      border: 3px solid transparent;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.05);
+    }
+
+    .arch-tier.at-1 {
+      background: linear-gradient(180deg, #f5f3ff 0%, #ffffff 100%);
+      border-color: #7c3aed;
+    }
+
+    .arch-tier.at-2 {
+      background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%);
+      border-color: #0d9488;
+    }
+
+    .arch-tier.at-3 {
+      background: linear-gradient(180deg, #fff7ed 0%, #ffffff 100%);
+      border-color: #ea580c;
+    }
+
+    .arch-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      align-self: flex-start;
+      padding: 6px 16px;
+      border-radius: var(--radius-pill);
+      color: #ffffff;
+      font-size: 0.92rem;
+      font-weight: 800;
+      white-space: nowrap;
+      letter-spacing: 0.01em;
+    }
+
+    .at-1 .arch-pill { background: #7c3aed; }
+    .at-2 .arch-pill { background: #0d9488; }
+    .at-3 .arch-pill { background: #ea580c; }
+
+    .arch-title {
+      font-size: 1.25rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .at-1 .arch-title { color: #4c1d95; }
+    .at-2 .arch-title { color: #134e4a; }
+    .at-3 .arch-title { color: #7c2d12; }
+
+    .arch-sub {
+      font-size: 0.98rem;
+      font-weight: 800;
+    }
+
+    .at-1 .arch-sub { color: #6d28d9; }
+    .at-2 .arch-sub { color: #0f766e; }
+    .at-3 .arch-sub { color: #c2410c; }
+
+    .arch-points {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.95rem;
+      color: #475569;
+      margin: 4px 0;
+    }
+
+    .arch-points li::before {
+      content: "• ";
+      font-weight: 900;
+      color: #64748b;
+    }
+
+    .arch-rule {
+      font-size: 0.95rem;
+      font-weight: 800;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(15, 23, 42, 0.12);
+    }
+
+    .at-1 .arch-rule { color: #7c3aed; }
+    .at-2 .arch-rule { color: #0d9488; }
+    .at-3 .arch-rule { color: #ea580c; }
+
+    .arch-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 6px 0;
+      flex-shrink: 0;
+    }
+
+    .arch-divider::before {
+      content: "";
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      top: 50%;
+      height: 0;
+      border-top: 3px dashed #cbd5e1;
+      z-index: 0;
+    }
+
+    .arch-divider-icon {
+      position: relative;
+      z-index: 1;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2.5px solid #94a3b8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Full-Width Responsive Diagram 3: Separate Keyrings (Proton Pass + 2FAS) */
+    .keyring-flow {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 14px;
+      width: 100%;
+    }
+
+    .keyring-card {
+      flex: 1;
+      border-radius: 16px;
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 8px;
+      border: 2.5px solid transparent;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    }
+
+    .keyring-card.kr-proton {
+      background: #ede9fe;
+      border-color: #7c3aed;
+    }
+
+    .keyring-card.kr-2fas {
+      background: #dbeafe;
+      border-color: #2563eb;
+    }
+
+    .keyring-title {
+      font-size: 1.22rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .kr-proton .keyring-title { color: #5b21b6; }
+    .kr-2fas .keyring-title { color: #1e40af; }
+
+    .keyring-desc {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .keyring-sub {
+      font-size: 0.92rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .kr-proton .keyring-sub { color: #6d28d9; }
+    .kr-2fas .keyring-sub { color: #2563eb; }
+
+    .keyring-plus {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #ffffff;
+      font-size: 1.75rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      align-self: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px rgba(245, 158, 11, 0.35);
+    }
+
+    .threat-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.95rem;
+    }
+
+    .threat-box.trick {
+      background: var(--rose-50);
+      border-left: 4px solid var(--rose-600);
+    }
+
+    .threat-box.defend {
+      background: var(--emerald-50);
+      border-left: 4px solid var(--emerald-600);
+    }
+
+    .threat-box-title {
+      font-weight: 800;
+      margin-bottom: 4px;
+      display: block;
+      font-size: 0.92rem;
+    }
+
+    .trick .threat-box-title { color: var(--rose-600); }
+    .defend .threat-box-title { color: var(--emerald-600); }
+
+    /* Golden Rules Highlight Card */
+    .golden-rules-card {
+      margin-top: 22px;
+      background: linear-gradient(135deg, #fff1f2 0%, #fffbeb 100%);
+      border: 2px solid #fb7185;
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .golden-rules-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .golden-rules-header h3 {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #9f1239;
+    }
+
+    .golden-rules-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      list-style: none;
+    }
+
+    .golden-rule-item {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid #fecdd3;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .rule-badge {
+      background: #e11d48;
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.84rem;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* ==========================================================================
+       6. Section 2: 3-Tier Email Architecture + Naming + Interactive Picker
+       ========================================================================== */
+    .diagram-card {
+      background: #ffffff;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-subtle);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 22px;
+      text-align: center;
+    }
+
+    .diagram-card svg {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .tiers-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .tier-card {
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      border: 2px solid transparent;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tier-1 {
+      background: linear-gradient(180deg, #f5f3ff 0%, #ffffff 100%);
+      border-color: #c4b5fd;
+    }
+
+    .tier-2 {
+      background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%);
+      border-color: #5eead4;
+    }
+
+    .tier-3 {
+      background: linear-gradient(180deg, #fff7ed 0%, #ffffff 100%);
+      border-color: #fdba74;
+    }
+
+    .tier-pill {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 10px;
+    }
+
+    .tier-1 .tier-pill { background: var(--purple-600); color: #fff; }
+    .tier-2 .tier-pill { background: var(--teal-600); color: #fff; }
+    .tier-3 .tier-pill { background: var(--orange-600); color: #fff; }
+
+    .tier-card h3 {
+      font-size: 1.18rem;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .tier-card ul {
+      margin-top: 10px;
+      padding-left: 18px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .tier-card li {
+      margin-bottom: 5px;
+    }
+
+    /* Vault Naming Guide */
+    .naming-card {
+      background: #ffffff;
+      border-radius: var(--radius-xl);
+      border: 2px solid #ddd6fe;
+      padding: 22px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .formula-box {
+      background: var(--purple-50);
+      border: 2px dashed #a78bfa;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--purple-600);
+      margin: 14px 0 18px;
+    }
+
+    .naming-table-wrap {
+      overflow-x: auto;
+    }
+
+    table.naming-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+
+    .naming-table th,
+    .naming-table td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .naming-table th {
+      background: #f8fafc;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .bad-cell {
+      color: var(--rose-600);
+      font-weight: 700;
+      background: #fff1f2;
+    }
+
+    .good-cell {
+      color: var(--emerald-600);
+      font-weight: 700;
+      background: #ecfdf5;
+    }
+
+    /* Interactive Module 1: Email Picker */
+    .picker-card {
+      background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
+      border: 2px solid #93c5fd;
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .picker-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 16px 0 20px;
+    }
+
+    .picker-btn {
+      appearance: none;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 13px 12px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 52px;
+    }
+
+    .picker-btn:hover {
+      border-color: var(--blue-600);
+      background: var(--blue-50);
+    }
+
+    .picker-btn.active {
+      border-color: var(--blue-600);
+      background: var(--blue-600);
+      color: #ffffff;
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.26);
+      transform: translateY(-1px);
+    }
+
+    .picker-result {
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      background: #ffffff;
+      border: 2px solid var(--border-subtle);
+      transition: all 0.25s ease;
+    }
+
+    .picker-result.res-tier1 { border-color: #8b5cf6; background: #faf5ff; }
+    .picker-result.res-tier2 { border-color: #14b8a6; background: #f0fdfa; }
+    .picker-result.res-tier3 { border-color: #f97316; background: #fff7ed; }
+
+    .picker-res-badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      font-weight: 800;
+      font-size: 0.86rem;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .res-tier1 .picker-res-badge { background: var(--purple-600); }
+    .res-tier2 .picker-res-badge { background: var(--teal-600); }
+    .res-tier3 .picker-res-badge { background: var(--orange-600); }
+
+    .picker-example-box {
+      margin-top: 12px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      font-size: 0.94rem;
+    }
+
+    /* ==========================================================================
+       7. Section 3: 2FAS & Mandatory Recovery Safety Net
+       ========================================================================== */
+    .safety-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .checkpoint-box {
+      background: linear-gradient(135deg, #fef2f2 0%, #fffbeb 100%);
+      border: 2px solid #ef4444;
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .checkpoint-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #dc2626;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 0.95rem;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 12px;
+    }
+
+    .backup-steps {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .backup-step {
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .step-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--amber-600), #f59e0b);
+      color: #ffffff;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1rem;
+    }
+
+    /* ==========================================================================
+       8. Section 4: Device Switcher & 4-Phase Migration
+       ========================================================================== */
+    .device-box {
+      background: #ffffff;
+      border-radius: var(--radius-xl);
+      border: 2px solid #99f6e4;
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 24px;
+    }
+
+    .device-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: #f1f5f9;
+      padding: 6px;
+      border-radius: var(--radius-lg);
+      margin: 14px 0 20px;
+    }
+
+    .device-tab-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      padding: 13px 12px;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .device-tab-btn.active {
+      background: #ffffff;
+      color: var(--teal-600);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    .device-panel {
+      display: none;
+    }
+
+    .device-panel.active {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .setup-ol {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .setup-ol li {
+      background: #f8fafc;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .setup-step-tag {
+      background: var(--teal-600);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+
+    .device-tip {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--amber-50);
+      border-left: 4px solid var(--amber-600);
+      font-size: 0.94rem;
+    }
+
+    /* 4 Phases */
+    .phases-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .phase-card {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .phase-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 6px;
+    }
+
+    .p-1::before { background: #7c3aed; }
+    .p-2::before { background: #2563eb; }
+    .p-3::before { background: #0d9488; }
+    .p-4::before { background: #ea580c; }
+
+    .phase-badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 8px;
+    }
+
+    .p-1 .phase-badge { background: var(--purple-100); color: var(--purple-600); }
+    .p-2 .phase-badge { background: var(--blue-100); color: var(--blue-600); }
+    .p-3 .phase-badge { background: var(--teal-100); color: var(--teal-600); }
+    .p-4 .phase-badge { background: var(--orange-100); color: var(--orange-600); }
+
+    .phase-card h3 {
+      font-size: 1.12rem;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .phase-card ul {
+      padding-left: 18px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .phase-card li {
+      margin-bottom: 5px;
+    }
+
+    /* ==========================================================================
+       9. Section 5: Interactive Quiz & Persistent Checklist
+       ========================================================================== */
+    .quiz-card {
+      background: #ffffff;
+      border-radius: var(--radius-xl);
+      border: 2px solid #bfdbfe;
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 28px;
+    }
+
+    .quiz-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .quiz-score-pill {
+      background: var(--blue-100);
+      color: var(--blue-600);
+      font-weight: 900;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.94rem;
+    }
+
+    .quiz-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .q-item {
+      background: #f8fafc;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+    }
+
+    .q-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: #e2e8f0;
+      color: #334155;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 8px;
+    }
+
+    .q-title {
+      font-size: 1.04rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: var(--text-main);
+    }
+
+    .q-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .q-opt-btn {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      padding: 13px 15px;
+      border-radius: var(--radius-md);
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .q-opt-btn:hover:not(:disabled) {
+      border-color: var(--blue-600);
+      background: var(--blue-50);
+    }
+
+    .q-opt-btn:disabled {
+      cursor: default;
+    }
+
+    .q-opt-btn.opt-correct {
+      border-color: var(--emerald-600);
+      background: var(--emerald-50);
+      color: #065f46;
+      font-weight: 800;
+    }
+
+    .q-opt-btn.opt-wrong {
+      border-color: var(--rose-600);
+      background: var(--rose-50);
+      color: #9f1239;
+      font-weight: 800;
+    }
+
+    .q-feedback {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.93rem;
+      line-height: 1.55;
+    }
+
+    .q-feedback.show {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .q-feedback.fb-ok {
+      background: var(--emerald-100);
+      color: #065f46;
+      border-left: 4px solid var(--emerald-600);
+    }
+
+    .q-feedback.fb-bad {
+      background: var(--rose-100);
+      color: #9f1239;
+      border-left: 4px solid var(--rose-600);
+    }
+
+    .quiz-summary {
+      display: none;
+      margin-top: 20px;
+      padding: 20px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, #eff6ff 0%, #ecfdf5 100%);
+      border: 2px solid #34d399;
+      text-align: center;
+    }
+
+    .quiz-summary.show {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .btn-primary {
+      appearance: none;
+      border: none;
+      background: linear-gradient(135deg, var(--purple-600), var(--blue-600));
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 800;
+      padding: 11px 20px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+      transition: transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+    }
+
+    /* Checklist Card */
+    .checklist-card {
+      background: #ffffff;
+      border-radius: var(--radius-xl);
+      border: 2px solid #a7f3d0;
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .progress-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .progress-bar-track {
+      width: 100%;
+      height: 16px;
+      background: #e2e8f0;
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #10b981, #0d9488, #3b82f6);
+      border-radius: var(--radius-pill);
+      transition: width 0.35s ease;
+    }
+
+    .check-group {
+      margin-bottom: 18px;
+    }
+
+    .check-group-title {
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--text-main);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: #f8fafc;
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .check-item:hover {
+      background: #f0fdfa;
+      border-color: #99f6e4;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--emerald-600);
+      margin-top: 2px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .check-item.checked {
+      background: #ecfdf5;
+      border-color: #6ee7b7;
+    }
+
+    .check-item.checked .check-text {
+      text-decoration: line-through;
+      color: var(--text-light);
+    }
+
+    .checklist-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .btn-reset {
+      appearance: none;
+      border: 2px solid #fecdd3;
+      background: #fff1f2;
+      color: #e11d48;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 800;
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-reset:hover {
+      background: #ffe4e6;
+    }
+
+    .reset-confirm-bar {
+      display: none;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: #fff1f2;
+      border: 1px solid #fda4af;
+      padding: 8px 12px;
+      border-radius: var(--radius-md);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #9f1239;
+    }
+
+    .reset-confirm-bar.show {
+      display: inline-flex;
+    }
+
+    .btn-sm-danger {
+      border: none;
+      background: #e11d48;
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-sm-cancel {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--text-main);
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 16px 48px;
+      color: var(--text-light);
+      font-size: 0.9rem;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       10. Responsive Breakpoints (Tablet & Desktop)
+       ========================================================================== */
+    @media (min-width: 720px) {
+      .hero-card {
+        grid-template-columns: 1.35fr 0.85fr;
+        padding: 40px 36px;
+      }
+
+      .threats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .threat-card.t-5 {
+        grid-column: span 2;
+      }
+
+      .cookie-flow {
+        flex-direction: row;
+        align-items: stretch;
+        gap: 10px;
+      }
+
+      .flow-arrow svg {
+        transform: rotate(0deg);
+      }
+
+      .arch-flow {
+        flex-direction: row;
+        align-items: stretch;
+        gap: 14px;
+      }
+
+      .arch-divider {
+        padding: 0 4px;
+      }
+
+      .arch-divider::before {
+        left: 50%;
+        right: auto;
+        top: 16px;
+        bottom: 16px;
+        width: 0;
+        height: auto;
+        border-top: none;
+        border-left: 3px dashed #cbd5e1;
+      }
+
+      .keyring-flow {
+        flex-direction: row;
+        align-items: stretch;
+        gap: 18px;
+      }
+
+      .tiers-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .picker-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .backup-steps {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .phases-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .golden-rules-list {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .golden-rule-item {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       STICKY TOP NAVIGATION BAR
+       ======================================================================== -->
+  <nav class="top-nav" aria-label="主導覽列">
+    <div class="nav-inner">
+      <a href="#top" class="nav-brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2L4 5.5V11.5C4 16.8 7.4 21.6 12 23C16.6 21.6 20 16.8 20 11.5V5.5L12 2Z" fill="#7c3aed"/>
+          <path d="M9 12.2L11.2 14.4L15.5 9.8" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>屋企安全指南</span>
+      </a>
+
+      <div class="nav-pills">
+        <a href="#threats" class="nav-pill">5大威脅</a>
+        <a href="#email-tiers" class="nav-pill">三層電郵</a>
+        <a href="#safety-net" class="nav-pill">2FAS與安全網</a>
+        <a href="#migration" class="nav-pill">四階段搬屋</a>
+        <a href="#quiz" class="nav-pill">互動測驗</a>
+        <a href="#checklist" class="nav-pill">進度表</a>
+      </div>
+
+      <a href="#checklist" class="nav-progress-badge" id="navProgressBadge" title="跳到我的搬屋進度表">
+        <span>✅ 進度</span>
+        <span id="navProgressText">0%</span>
+      </a>
+    </div>
+  </nav>
+
+  <main id="top">
+    <!-- ======================================================================
+         HERO SECTION
+         ====================================================================== -->
+    <header class="hero">
+      <div class="container">
+        <div class="hero-card">
+          <div>
+            <div class="hero-tag">🛡️ 家庭專用・零壓力升級計劃</div>
+            <h1>屋企人網絡安全與電郵升級指南</h1>
+            <div class="hero-sub-en">Family Cyber Security &amp; Secure Email Guide</div>
+            <p>
+              以前我哋習慣「一個 Gmail 走天涯」，但而家黑客同 AI 騙案愈來愈逼真。
+              呢份指南會用最簡單嘅比喻，一步步帶大家升級去 <strong>Proton Family</strong>（Proton Mail + Proton Pass）同 <strong>2FAS</strong> 雙重驗證，唔使一日搬晒，安全又輕鬆！
+            </p>
+            <div class="hero-highlights">
+              <span class="hero-chip">📱 支援 iPhone / Android / 電腦</span>
+              <span class="hero-chip">🔐 三層電郵分流</span>
+              <span class="hero-chip">🎯 互動測驗＋自動記低進度</span>
+            </div>
+          </div>
+
+          <div class="hero-illustration" aria-hidden="true">
+            <!-- Custom Colorful Inline SVG Hero Illustration -->
+            <svg viewBox="0 0 320 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="18" y="24" width="284" height="192" rx="28" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.32)" stroke-width="2"/>
+              <!-- Vault Shield -->
+              <path d="M160 44L216 66V116C216 154 191 184 160 196C129 184 104 154 104 116V66L160 44Z" fill="#ffffff"/>
+              <path d="M160 54L206 72V115C206 147 185 173 160 184C135 173 114 147 114 115V72L160 54Z" fill="#ede9fe"/>
+              <!-- Padlock inside Shield -->
+              <rect x="138" y="110" width="44" height="36" rx="9" fill="#6d28d9"/>
+              <path d="M147 110V98C147 90.8 152.8 85 160 85C167.2 85 173 90.8 173 98V110" stroke="#6d28d9" stroke-width="7" stroke-linecap="round"/>
+              <circle cx="160" cy="126" r="4.5" fill="#fde047"/>
+              <rect x="158" y="128" width="4" height="8" rx="2" fill="#fde047"/>
+              <!-- Floating Mail Envelope Left -->
+              <g transform="translate(34, 86)">
+                <rect width="58" height="42" rx="10" fill="#14b8a6"/>
+                <path d="M6 10L29 26L52 10" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="52" cy="8" r="9" fill="#fde047"/>
+                <path d="M48 8L51 11L56 5.5" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <!-- Floating 2FA Phone Right -->
+              <g transform="translate(228, 76)">
+                <rect width="54" height="78" rx="12" fill="#fb923c"/>
+                <rect x="6" y="10" width="42" height="54" rx="6" fill="#fff7ed"/>
+                <text x="27" y="34" text-anchor="middle" fill="#ea580c" font-size="11" font-weight="900" font-family="sans-serif">2FAS</text>
+                <rect x="12" y="42" width="30" height="12" rx="4" fill="#fed7aa"/>
+                <text x="27" y="51" text-anchor="middle" fill="#9a3412" font-size="8.5" font-weight="800" font-family="monospace">482 910</text>
+              </g>
+              <!-- Sparkles -->
+              <circle cx="66" cy="54" r="5" fill="#fde047"/>
+              <circle cx="258" cy="48" r="4" fill="#5eead4"/>
+              <circle cx="72" cy="176" r="4" fill="#fda4af"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ======================================================================
+         SECTION 1: 5 LATEST EVERYDAY CYBER THREATS
+         ====================================================================== -->
+    <section id="threats" class="guide-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker kicker-rose">STEP 1 ・ 建立防騙心法</span>
+          <h2>認識 5 大常見網絡威脅 <span class="en-badge">5 Everyday Threats</span></h2>
+          <p>唔使背艱深電腦知識，只要認清黑客最常用嘅 5 種手法，屋企大人同小朋友都可以一眼識破！</p>
+        </div>
+
+        <div class="threats-grid">
+          <!-- Threat 1: AI Phishing -->
+          <article class="threat-card t-1">
+            <div class="threat-top">
+              <span class="threat-num">1</span>
+              <h3>AI 釣魚訊息 <span class="en-badge">AI Phishing Emails &amp; SMS</span></h3>
+            </div>
+            <div class="threat-svg-box">
+              <svg viewBox="0 0 300 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="14" width="130" height="72" rx="12" fill="#fff1f2" stroke="#fb7185" stroke-width="2"/>
+                <text x="20" y="36" fill="#be123c" font-size="11" font-weight="800">SF-Express ❌ 無 # 號</text>
+                <text x="20" y="54" fill="#475569" font-size="10">包裹地址有誤，請按連結</text>
+                <text x="20" y="69" fill="#e11d48" font-size="10" font-weight="700">補交 $18 運費 →</text>
+
+                <rect x="162" y="14" width="130" height="72" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+                <text x="174" y="36" fill="#047857" font-size="11" font-weight="800">#SFExpress ✅ 有 # 號</text>
+                <text x="174" y="54" fill="#475569" font-size="10">香港「已登記短訊發送人」</text>
+                <text x="174" y="69" fill="#059669" font-size="10" font-weight="700">亦要自己開官方 App 查</text>
+              </svg>
+            </div>
+            <div class="threat-box trick">
+              <span class="threat-box-title">🎭 點樣呃你 (How It Tricks You)</span>
+              以前嘅騙案好多錯別字，而家用 AI 寫出嚟嘅假銀行電郵、假順豐／香港郵政 SMS 語氣極度自然，引你撳入去填信用卡或登入密碼。
+            </div>
+            <div class="threat-box defend">
+              <span class="threat-box-title">🛡️ 點樣防範 (How to Defend)</span>
+              在香港收銀行或快遞 SMS，先睇發送人名稱開頭有無 <span class="code-pill">#</span> 號（已登記發送人）。<strong>永遠唔好撳 SMS 入面嘅連結</strong>，自己開官方 App 查最穩陣。
+            </div>
+          </article>
+
+          <!-- Threat 2: Data Breaches & Password Reuse (Domino Effect SVG) -->
+          <article class="threat-card t-2">
+            <div class="threat-top">
+              <span class="threat-num">2</span>
+              <h3>資料外洩與密碼重用 <span class="en-badge">Data Breaches &amp; Reuse</span></h3>
+            </div>
+            <div class="threat-svg-box">
+              <svg viewBox="0 0 300 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Domino 1 falling -->
+                <g transform="rotate(14 48 74)">
+                  <rect x="28" y="20" width="38" height="58" rx="6" fill="#f97316"/>
+                  <text x="47" y="46" text-anchor="middle" fill="#fff" font-size="9" font-weight="800">細網店</text>
+                  <text x="47" y="60" text-anchor="middle" fill="#ffedd5" font-size="8.5" font-weight="700">被黑客爆</text>
+                </g>
+                <path d="M78 48H96" stroke="#ea580c" stroke-width="3" stroke-linecap="round"/>
+                <path d="M91 43L97 48L91 53" stroke="#ea580c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Domino 2 falling -->
+                <g transform="rotate(10 132 74)">
+                  <rect x="112" y="20" width="44" height="58" rx="6" fill="#ef4444"/>
+                  <text x="134" y="45" text-anchor="middle" fill="#fff" font-size="9" font-weight="800">同一個</text>
+                  <text x="134" y="59" text-anchor="middle" fill="#fee2e2" font-size="8.5" font-weight="700">Gmail+密碼</text>
+                </g>
+                <path d="M168 48H186" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>
+                <path d="M181 43L187 48L181 53" stroke="#dc2626" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Domino 3 impacted -->
+                <rect x="196" y="18" width="94" height="62" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+                <text x="243" y="41" text-anchor="middle" fill="#991b1b" font-size="10" font-weight="900">骨牌效應 💥</text>
+                <text x="243" y="57" text-anchor="middle" fill="#7f1d1d" font-size="9">銀行 / 遊戲 / 社交</text>
+                <text x="243" y="70" text-anchor="middle" fill="#7f1d1d" font-size="9">全部被人試中登入！</text>
+              </svg>
+            </div>
+            <div class="threat-box trick">
+              <span class="threat-box-title">🎭 點樣呃你 (How It Tricks You)</span>
+              如果每個網站都用「同一個 Gmail + 同一組密碼」，只要其中一間細網店或遊戲論壇外洩資料，黑客就會用自動程式拎你組密碼去撞你嘅銀行同主電郵。
+            </div>
+            <div class="threat-box defend">
+              <span class="threat-box-title">🛡️ 點樣防範 (How to Defend)</span>
+              用 <strong>Proton Pass</strong> 為每個網站自動產生「獨立別名電郵 + 獨立隨機密碼」，就算細網站出事，完全唔會連累其他戶口。
+            </div>
+          </article>
+
+          <!-- Threat 3: Fake Login Pages & QR Scams -->
+          <article class="threat-card t-3">
+            <div class="threat-top">
+              <span class="threat-num">3</span>
+              <h3>假登入網頁與假 QR Code <span class="en-badge">Fake Login &amp; QR Scams</span></h3>
+            </div>
+            <div class="threat-svg-box">
+              <svg viewBox="0 0 300 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="10" y="16" width="182" height="68" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+                <rect x="10" y="16" width="182" height="22" rx="8" fill="#fef3c7"/>
+                <text x="22" y="31" fill="#b45309" font-size="9.5" font-weight="800" font-family="monospace">payme-hk-verify.com ❌</text>
+                <text x="22" y="55" fill="#475569" font-size="10">介面抄到 100% 一樣，</text>
+                <text x="22" y="70" fill="#b45309" font-size="10" font-weight="700">但網址多咗奇怪字眼！</text>
+
+                <!-- QR sticker -->
+                <rect x="208" y="16" width="80" height="68" rx="10" fill="#fffbeb" stroke="#eab308" stroke-width="2"/>
+                <rect x="226" y="24" width="44" height="36" rx="4" fill="#1e293b"/>
+                <rect x="231" y="29" width="10" height="10" fill="#fff"/>
+                <rect x="255" y="29" width="10" height="10" fill="#fff"/>
+                <rect x="231" y="45" width="10" height="10" fill="#fff"/>
+                <rect x="245" y="40" width="8" height="8" fill="#fde047"/>
+                <text x="248" y="74" text-anchor="middle" fill="#a16207" font-size="9" font-weight="800">小心後貼貼紙</text>
+              </svg>
+            </div>
+            <div class="threat-box trick">
+              <span class="threat-box-title">🎭 點樣呃你 (How It Tricks You)</span>
+              騙徒會買極似正版嘅網址（例如 <span class="code-pill">payme-hk-verify.com</span>），或者喺停車場咪錶、餐廳枱面嘅正版 QR Code 上面「疊貼」一張假貼紙。
+            </div>
+            <div class="threat-box defend">
+              <span class="threat-box-title">🛡️ 點樣防範 (How to Defend)</span>
+              用 <strong>Proton Pass 自動填寫 (Autofill)</strong>：如果網頁係假嘅，Proton Pass 唔會彈出密碼幫你填！掃完街外 QR Code 亦要睇清網址，唔好隨便入卡號。
+            </div>
+          </article>
+
+          <!-- Threat 4: Urgency & Impersonation -->
+          <article class="threat-card t-4">
+            <div class="threat-top">
+              <span class="threat-num">4</span>
+              <h3>製造恐慌與冒充陷阱 <span class="en-badge">Urgency &amp; Impersonation</span></h3>
+            </div>
+            <div class="threat-svg-box">
+              <svg viewBox="0 0 300 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="12" y="14" width="276" height="72" rx="14" fill="#f5f3ff" stroke="#a78bfa" stroke-width="2"/>
+                <circle cx="44" cy="50" r="20" fill="#7c3aed"/>
+                <text x="44" y="55" text-anchor="middle" fill="#fff" font-size="16">💬</text>
+                <text x="76" y="36" fill="#5b21b6" font-size="11" font-weight="800">「急！我部機壞咗，幫手收個 6 位驗證碼！」</text>
+                <text x="76" y="55" fill="#475569" font-size="10">又或者：「你嘅戶口 2 小時內將會被凍結！」</text>
+                <text x="76" y="73" fill="#e11d48" font-size="10" font-weight="800">👉 越催你快手，越大機會係騙案！</text>
+              </svg>
+            </div>
+            <div class="threat-box trick">
+              <span class="threat-box-title">🎭 點樣呃你 (How It Tricks You)</span>
+              假冒 WhatsApp 朋友或 Discord 隊友叫你轉發「6 位數驗證碼」，或者送假「免費 Discord Nitro」，又或者扮銀行話你戶口 2 小時內封鎖，逼你心急做錯決定。
+            </div>
+            <div class="threat-box defend">
+              <span class="threat-box-title">🛡️ 點樣防範 (How to Defend)</span>
+              <strong>驗證碼 (OTP) 永遠唔可以畀任何人</strong>（連屋企人或客服都唔會問你拎）。遇到朋友急借錢或問驗證碼，直接打電話／講聲確認真人。
+            </div>
+          </article>
+
+          <!-- Threat 5: Cookie Hijacking (Session Theft) -->
+          <article class="threat-card t-5">
+            <div class="threat-top">
+              <span class="threat-num">5</span>
+              <h3>Cookie 劫持 / 偷取登入狀態 <span class="en-badge">Cookie Hijacking / Session Theft</span></h3>
+            </div>
+            <div class="threat-svg-box">
+              <!-- Full-Width Responsive 3-Step Cookie Hijack Flow -->
+              <div class="cookie-flow" role="img" aria-label="Cookie 劫持三步流程圖">
+                <div class="cookie-step cs-1">
+                  <div class="cookie-step-title">🔒 1. 正門有 2FA 鎖</div>
+                  <div class="cookie-step-desc">你已經登入咗網站，<br>瀏覽器攞咗「入場手帶」</div>
+                </div>
+
+                <div class="flow-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5 18H29" stroke="#0891b2" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M21 10L30 18L21 26" stroke="#0891b2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+
+                <div class="cookie-step cs-2">
+                  <div class="cookie-pill-tag">🎟️ 樂園手帶 = Cookie</div>
+                  <div class="cookie-step-desc" style="font-weight: 700; color: #155e75;">惡意程式／假外掛</div>
+                  <div class="cookie-step-alert">直接複製你條手帶！</div>
+                </div>
+
+                <div class="flow-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5 18H29" stroke="#e11d48" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M21 10L30 18L21 26" stroke="#e11d48" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+
+                <div class="cookie-step cs-3">
+                  <div class="cookie-step-title">🚨 2. 繞過密碼同 2FA</div>
+                  <div class="cookie-step-desc" style="color: #881337;">黑客戴住假手帶，</div>
+                  <div class="cookie-step-alert">直接行入你個戶口！</div>
+                </div>
+              </div>
+            </div>
+            <div class="threat-box trick">
+              <span class="threat-box-title">🎭 點樣呃你 (How It Tricks You)</span>
+              <strong>樂園手帶比喻：</strong>就算鎖咗 2FA 大門，偷走瀏覽器入面嘅 Cookie，就好似複製你手上已經蓋咗印嘅樂園手帶，黑客唔使密碼都直接行入去！最常見來源係「免費遊戲外掛 / 破解版 / 奇怪 Chrome 擴充功能」。
+            </div>
+            <div class="threat-box defend">
+              <span class="threat-box-title">🛡️ 點樣防範 (How to Defend)</span>
+              因為 Proton Pass 同 2FAS 都攔唔住本機惡意程式偷 Cookie，所以必須嚴守下面嘅<strong>「防 Cookie 劫持三大鐵則」</strong>！
+            </div>
+          </article>
+        </div>
+
+        <!-- Dedicated Anti-Cookie Hijack Golden Rules Card -->
+        <div class="golden-rules-card">
+          <div class="golden-rules-header">
+            <span style="font-size: 1.8rem;" aria-hidden="true">🚨</span>
+            <div>
+              <h3>防 Cookie 劫持三大鐵則 <span class="en-badge">Anti-Cookie Hijack Golden Rules</span></h3>
+              <p style="font-size: 0.92rem; color: #881337;">大人用電腦、小朋友打機裝嘢，呢三條鐵則千祈唔好破戒！</p>
+            </div>
+          </div>
+
+          <ul class="golden-rules-list">
+            <li class="golden-rule-item">
+              <span class="rule-badge">鐵則 1</span>
+              <div>絕不下載破解遊戲、「免費 Robux / 外掛 Mods」、不明 <span class="code-pill">.exe</span> / <span class="code-pill">.apk</span> 檔案或可疑瀏覽器擴充功能 <span class="en-badge">Browser Extensions</span>。</div>
+            </li>
+            <li class="golden-rule-item">
+              <span class="rule-badge">鐵則 2</span>
+              <div>絕不把不明程式碼貼進瀏覽器開發者工具 <span class="en-badge">DevTools / F12</span>，亦不亂跟 YouTube / Discord 教學按 <span class="code-pill">Win+R</span> 執行指令。</div>
+            </li>
+            <li class="golden-rule-item">
+              <span class="rule-badge">鐵則 3</span>
+              <div>絕不在共用或打機電腦登入「夾萬電郵」或銀行戶口——請用手機官方 App 或獨立乾淨的瀏覽器設定檔 <span class="en-badge">Browser Profile</span>，用完銀行務必按「登出 <span class="en-badge">Log Out</span>」。</div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+        <!-- Full-Width Responsive 3-Tier Email Architecture Diagram -->
+        <div class="diagram-card">
+          <div class="arch-flow" role="img" aria-label="三層電郵風險隔離架構圖">
+            <!-- Tier 1 -->
+            <div class="arch-tier at-1">
+              <div>
+                <span class="arch-pill">第 1 層：夾萬電郵</span>
+                <div class="arch-title">🏦 Vault Email</div>
+                <div class="arch-sub">Proton Mail 核心地址</div>
+                <ul class="arch-points">
+                  <li>銀行 e-Banking / 智方便</li>
+                  <li>Apple ID / Google 主戶口</li>
+                </ul>
+              </div>
+              <div class="arch-rule">🔒 絕不公開、絕不俾商戶</div>
+            </div>
+
+            <!-- Divider 1 -->
+            <div class="arch-divider" aria-hidden="true">
+              <div class="arch-divider-icon">🛡️</div>
+            </div>
+
+            <!-- Tier 2 -->
+            <div class="arch-tier at-2">
+              <div>
+                <span class="arch-pill">第 2 層：服務別名</span>
+                <div class="arch-title">🎭 Service Aliases</div>
+                <div class="arch-sub">Proton Pass Hide-my-email</div>
+                <ul class="arch-points">
+                  <li>網購 / 外賣 / 遊戲 / 社交</li>
+                  <li>每個網站獨立別名＋獨立密碼</li>
+                </ul>
+              </div>
+              <div class="arch-rule">⚡ 有垃圾郵件？1 秒熄掣封鎖</div>
+            </div>
+
+            <!-- Divider 2 -->
+            <div class="arch-divider" aria-hidden="true">
+              <div class="arch-divider-icon">🧱</div>
+            </div>
+
+            <!-- Tier 3 -->
+            <div class="arch-tier at-3">
+              <div>
+                <span class="arch-pill">第 3 層：日常 / 舊 Gmail</span>
+                <div class="arch-title">✉️ Personal &amp; Legacy</div>
+                <div class="arch-sub">現有 Gmail 繼續保留</div>
+                <ul class="arch-points">
+                  <li>屋企人、朋友、學校通告</li>
+                  <li>逐步將網站登入搬去第 2 層</li>
+                </ul>
+              </div>
+              <div class="arch-rule">📮 只作人際聯絡，唔綁錢財</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Tier Explanation Cards -->
+        <div class="tiers-grid">
+          <div class="tier-card tier-1">
+            <span class="tier-pill">Tier 1 ・ 最高機密</span>
+            <h3>夾萬電郵 <span class="en-badge">Vault Email</span></h3>
+            <p style="font-size:0.94rem; color:var(--text-muted);">你嘅 <strong>Proton Mail 核心地址</strong>，等於銀行保險箱鎖匙。</p>
+            <ul>
+              <li>只用於銀行、政府智方便 (iAM Smart)、Apple ID / Google 主戶口、備用恢復。</li>
+              <li><strong>絕唔可以</strong>攞去網購、登記會員、或者印喺卡片度。</li>
+            </ul>
+          </div>
+
+          <div class="tier-card tier-2">
+            <span class="tier-pill">Tier 2 ・ 每日主力</span>
+            <h3>服務別名 <span class="en-badge">Service Aliases</span></h3>
+            <p style="font-size:0.94rem; color:var(--text-muted);">由 <strong>Proton Pass</strong> 幫你自動生出嚟嘅「即棄防彈信箱」(Hide-my-email Alias)。</p>
+            <ul>
+              <li>所有信件會自動轉寄入你嘅 Proton Mail，唔會漏信。</li>
+              <li>邊個網店賣你資料或狂寄廣告，入 Proton Pass <strong>一鍵熄掣</strong>即刻斷尾！</li>
+            </ul>
+          </div>
+
+          <div class="tier-card tier-3">
+            <span class="tier-pill">Tier 3 ・ 日常人際</span>
+            <h3>日常 / 舊 Gmail <span class="en-badge">Legacy Gmail</span></h3>
+            <p style="font-size:0.94rem; color:var(--text-muted);">大家用開嘅舊 Gmail 唔使刪除，改變用途就得。</p>
+            <ul>
+              <li>保留畀真人朋友、屋企人、學校老師聯絡。</li>
+              <li>慢慢將上面綁住嘅銀行、網購、遊戲帳號搬走，令佢唔再係高風險目標。</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Vault Email Naming Guide -->
+        <div class="naming-card">
+          <h3 style="font-size: 1.22rem; font-weight: 900; margin-bottom: 6px;">🏷️ 夾萬電郵改名法則 <span class="en-badge">Vault Email Naming Rule</span></h3>
+          <p style="color: var(--text-muted); font-size: 0.96rem;">
+            夾萬地址嘅重點係<strong>「唔可以畀人估到係你」</strong>！千祈唔好放真名、姓氏、出生年份、電話號碼或者香港縮寫 (`hk`)。
+          </p>
+          <div class="formula-box">
+            黃金公式：[ 2 個無關英文字 ] + [ 隨機數字 ]@proton.me
+          </div>
+
+          <div class="naming-table-wrap">
+            <table class="naming-table">
+              <thead>
+                <tr>
+                  <th>❌ 唔好咁改（容易起底／被撞庫）</th>
+                  <th>✅ 正確示範（完全無關、好記又安全）</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="bad-cell"><span class="code-pill">chan.taiman1985@proton.me</span><br><small>洩漏姓氏、名字同出生年份</small></td>
+                  <td class="good-cell"><span class="code-pill">mint.otter47@proton.me</span><br><small>薄荷＋水獺＋隨機數，外人完全估唔到係邊個</small></td>
+                </tr>
+                <tr>
+                  <td class="bad-cell"><span class="code-pill">peter.chan.hk@proton.me</span><br><small>同你舊 Gmail 相似，容易被黑客關聯</small></td>
+                  <td class="good-cell"><span class="code-pill">cloud.maple82@proton.me</span><br><small>雲朵＋楓葉＋隨機數，簡單好打又保密</small></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE MODULE 1: WHICH EMAIL SHOULD I USE? PICKER -->
+        <div class="picker-card" id="emailPicker">
+          <h3 style="font-size: 1.25rem; font-weight: 900; margin-bottom: 4px;">🎯 互動練習：呢個情況用邊個 Email？ <span class="en-badge">Which Email Picker</span></h3>
+          <p style="color: var(--text-muted); font-size: 0.95rem;">撳下面任何一個香港日常生活情景，即刻睇應該用邊一層電郵同原因：</p>
+
+          <div class="picker-grid" id="pickerButtons">
+            <!-- Populated cleanly via JS -->
+          </div>
+
+          <div class="picker-result res-tier1" id="pickerResult" aria-live="polite">
+            <!-- Populated cleanly via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 3: WHY 2FAS + MANDATORY RECOVERY SAFETY NET
+         ====================================================================== -->
+    <section id="safety-net" class="guide-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker kicker-amber">STEP 3 ・ 雙重驗證與救命安全網</span>
+          <h2>點解要用 2FAS？同埋「防鎖死」安全網 <span class="en-badge">2FAS &amp; Recovery Safety Net</span></h2>
+          <p>搬遷任何重要戶口之前，我哋要先做好雙重鎖，並確保萬一唔見電話或者唔記得密碼，屋企人永遠都可以安全救返個戶口。</p>
+        </div>
+
+        <div class="safety-grid">
+          <!-- Why 2FAS separate from Proton Pass SVG Card -->
+          <div class="card">
+            <h3 style="font-size: 1.18rem; font-weight: 900; margin-bottom: 10px;">🔑 唔好將大門鎖匙同夾萬密碼放埋一齊 <span class="en-badge">Separate Keyrings</span></h3>
+            <p style="color: var(--text-muted); font-size: 0.96rem; margin-bottom: 14px;">
+              大家可能會問：「Proton Pass 自己都有 2FA 功能，點解仲要裝多一個 <strong>2FAS</strong> App？」原因好簡單——如果所有密碼同 6 位數驗證碼 (`2FA`) 都放喺同一個 App 入面，萬一有人偷到你個 Proton Pass，就等於一次過攞晒兩條鎖匙！
+            </p>
+            <div class="threat-svg-box" style="background: #fffbeb; border-color: #fcd34d;">
+              <svg viewBox="0 0 560 110" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Proton Pass 與 2FAS 分開存放示意圖">
+                <rect x="12" y="16" width="210" height="78" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.5"/>
+                <text x="117" y="44" text-anchor="middle" fill="#5b21b6" font-size="13" font-weight="900">🔐 Proton Pass</text>
+                <text x="117" y="64" text-anchor="middle" fill="#4c1d95" font-size="11">管「電郵別名 ＋ 登入密碼」</text>
+                <text x="117" y="80" text-anchor="middle" fill="#6d28d9" font-size="10.5" font-weight="700">（第 1 條鎖匙）</text>
+
+                <circle cx="280" cy="55" r="22" fill="#f59e0b"/>
+                <text x="280" y="61" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="900">＋</text>
+
+                <rect x="338" y="16" width="210" height="78" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+                <text x="443" y="44" text-anchor="middle" fill="#1e40af" font-size="13" font-weight="900">📱 2FAS App</text>
+                <text x="443" y="64" text-anchor="middle" fill="#1e3a8a" font-size="11">獨立管「每 30 秒變一次 6 位碼」</text>
+                <text x="443" y="80" text-anchor="middle" fill="#2563eb" font-size="10.5" font-weight="700">（第 2 條鎖匙・分開放最安全）</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Mandatory Checkpoint Box -->
+          <div class="checkpoint-box">
+            <div class="checkpoint-title">⚠️ 搬遷任何重要戶口前必做・防鎖死檢查站</div>
+            <h3 style="font-size: 1.18rem; font-weight: 900; color: #991b1b; margin-bottom: 8px;">
+              了解 Proton「零知識加密」<span class="en-badge">Zero-Access Encryption</span>
+            </h3>
+            <p style="font-size: 0.96rem; color: #7f1d1d;">
+              Proton 同 Gmail 好唔同：Proton 連自己公司都睇唔到你嘅密碼。好處係極度私密安全，但代價係<strong>如果你唔記得 Proton 主密碼，又無做好復原備份，成個夾萬同所有密碼會永久鎖死，連客服都幫你救唔返！</strong>
+              所以開好戶口第一件事，必須完成以下 4 步離線備份流程：
+            </p>
+
+            <div class="backup-steps">
+              <div class="backup-step">
+                <span class="step-circle">1</span>
+                <div>
+                  <strong>關閉 2FAS 雲端同步 <span class="en-badge">Cloud Sync OFF</span></strong>
+                  <p style="font-size:0.92rem; color:var(--text-muted); margin-top:4px;">第一次開 2FAS 時，請<strong>關閉</strong> <span class="code-pill">iCloud Sync</span>（iPhone）或 <span class="code-pill">Google Drive Sync</span>（Android），避免把 2FA 鎖匙放回舊雲端帳號。</p>
+                </div>
+              </div>
+
+          <!-- Why 2FAS separate from Proton Pass Card -->
+          <div class="card">
+            <h3 style="font-size: 1.18rem; font-weight: 900; margin-bottom: 10px;">🔑 唔好將大門鎖匙同夾萬密碼放埋一齊 <span class="en-badge">Separate Keyrings</span></h3>
+            <p style="color: var(--text-muted); font-size: 0.96rem; margin-bottom: 14px;">
+              大家可能會問：「Proton Pass 自己都有 2FA 功能，點解仲要裝多一個 <strong>2FAS</strong> App？」原因好簡單——如果所有密碼同 6 位數驗證碼 (<strong>2FA</strong>) 都放喺同一個 App 入面，萬一有人偷到你個 Proton Pass，就等於一次過攞晒兩條鎖匙！
+            </p>
+            <div class="threat-svg-box" style="background: #fffbeb; border-color: #fcd34d;">
+              <!-- Full-Width Responsive Separate Keyrings Diagram -->
+              <div class="keyring-flow" role="img" aria-label="Proton Pass 與 2FAS 分開存放示意圖">
+                <div class="keyring-card kr-proton">
+                  <div class="keyring-title">🔐 Proton Pass</div>
+                  <div class="keyring-desc">管「電郵別名 ＋ 登入密碼」</div>
+                  <div class="keyring-sub">（第 1 條鎖匙）</div>
+                </div>
+
+                <div class="keyring-plus" aria-hidden="true">＋</div>
+
+                <div class="keyring-card kr-2fas">
+                  <div class="keyring-title">📱 2FAS App</div>
+                  <div class="keyring-desc">獨立管「每 30 秒變一次 6 位碼」</div>
+                  <div class="keyring-sub">（第 2 條鎖匙・分開放最安全）</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 4: DEVICE SETUP SWITCHER & 4-PHASE GRADUAL MIGRATION
+         ====================================================================== -->
+    <section id="migration" class="guide-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker kicker-teal">STEP 4 ・ 跟住部機設定＋慢慢搬屋</span>
+          <h2>裝置設定與四階段搬屋 <span class="en-badge">Setup &amp; 4-Phase Migration</span></h2>
+          <p>先揀你平時用開嘅裝置睇設定步驟，然後跟住 4 個無壓力階段慢慢轉過去，每日只需幾分鐘！</p>
+        </div>
+
+        <!-- INTERACTIVE DEVICE SWITCHER -->
+        <div class="device-box">
+          <h3 style="font-size: 1.2rem; font-weight: 900;">🔧 揀你嘅裝置睇設定步驟 <span class="en-badge">Device Switcher</span></h3>
+          <div class="device-tabs" role="tablist" aria-label="切換裝置設定教學">
+            <button type="button" class="device-tab-btn active" id="tab-iphone" role="tab" aria-selected="true" data-device="iphone">
+              📱 iPhone 設定
+            </button>
+            <button type="button" class="device-tab-btn" id="tab-android" role="tab" aria-selected="false" data-device="android">
+              🤖 Android / 💻 電腦設定
+            </button>
+          </div>
+
+          <!-- iPhone Panel -->
+          <div class="device-panel active" id="panel-iphone" role="tabpanel">
+            <ol class="setup-ol">
+              <li>
+                <span class="setup-step-tag">步驟 1</span>
+                <div><strong>接受 Proton Family 邀請：</strong>先開爸爸／Admin 寄畀你嘅家庭邀請連結，設定你嘅「夾萬電郵」地址（記住用無關英文字＋數字！）。</div>
+              </li>
+              <li>
+                <span class="setup-step-tag">步驟 2</span>
+                <div><strong>喺 App Store 下載 3 個官方 App：</strong><span class="code-pill">Proton Mail</span>、<span class="code-pill">Proton Pass</span>、<span class="code-pill">2FAS Auth</span>。</div>
+              </li>
+              <li>
+                <span class="setup-step-tag">步驟 3</span>
+                <div><strong>開啟自動填寫 <span class="en-badge">AutoFill</span>：</strong>打開 iPhone <span class="code-pill">設定 → 一般 → 自動填寫與密碼 (AutoFill &amp; Passwords)</span>，開啟 <strong>Proton Pass</strong>，並將原本嘅 <strong>iCloud 密碼與鑰匙圈</strong> 剔走，避免兩個系統撞車彈出唔同密碼。</div>
+              </li>
+              <li>
+                <span class="setup-step-tag">步驟 4</span>
+                <div><strong>設定 2FAS：</strong>打開 2FAS，確保關閉 <span class="code-pill">iCloud Sync</span>，開啟 Face ID 鎖定 App，並匯出第一次加密 <span class="code-pill">.2fas</span> 備份去 Home NAS。</div>
+              </li>
+            </ol>
+            <div class="device-tip">
+              💡 <strong>iPhone 實用貼士：</strong>以後喺 Safari 或者 App 登記新戶口時，鍵盤上面會自動彈出 Proton Pass，撳一下就可以即刻生一個新別名電郵＋超強密碼！
+            </div>
+          </div>
+
+          <!-- Android / PC Panel -->
+          <div class="device-panel" id="panel-android" role="tabpanel">
+            <ol class="setup-ol">
+              <li>
+                <span class="setup-step-tag">步驟 1</span>
+                <div><strong>接受 Proton Family 邀請：</strong>先開爸爸／Admin 寄畀你嘅邀請連結，起好你嘅「夾萬電郵」地址（唔好用真名、生日或遊戲 ID）。</div>
+              </li>
+              <li>
+                <span class="setup-step-tag">步驟 2</span>
+                <div><strong>喺 Google Play 下載 3 個官方 App：</strong><span class="code-pill">Proton Mail</span>、<span class="code-pill">Proton Pass</span>、<span class="code-pill">2FAS Auth</span>。</div>
+              </li>
+              <li>
+                <span class="setup-step-tag">步驟 3</span>
+                <div><strong>開啟 Android 自動填寫 <span class="en-badge">Autofill</span>：</strong>打開手機 <span class="code-pill">設定 → 密碼與帳戶 (Passwords &amp; Accounts) → 自動填寫服務</span>，將預設服務改為 <strong>Proton Pass</strong>。</div>
+              </li>
+              <li>
+                <span class="setup-step-tag">步驟 4</span>
+                <div><strong>電腦瀏覽器安裝擴充功能：</strong>喺電腦嘅 Chrome 或 Edge 官方商店安裝正版 <strong>Proton Pass Extension</strong>，並關閉瀏覽器本身「儲存密碼」功能。</div>
+              </li>
+              <li>
+                <span class="setup-step-tag">步驟 5</span>
+                <div><strong>設定 2FAS：</strong>喺 Android 開 2FAS，確保關閉 <span class="code-pill">Google Drive Sync</span>，設定指紋／PIN 鎖，並匯出 <span class="code-pill">.2fas</span> 備份去 Home NAS。</div>
+              </li>
+            </ol>
+            <div class="device-tip">
+              ⚠️ <strong>打機電腦特別提醒：</strong>千祈唔好喺平時打機或裝過唔同軟件嘅電腦上面登入「夾萬電郵」或者銀行戶口！遊戲戶口（Roblox / Steam / Discord）全部用 Proton Pass 嘅「服務別名」登入就夠安全。
+            </div>
+          </div>
+        </div>
+
+        <!-- 4-Phase Gradual Migration Cards -->
+        <div class="phases-grid">
+          <div class="phase-card p-1">
+            <span class="phase-badge">Phase 1 ・ 第 1 日 (Day 1)</span>
+            <h3>🏗️ 起好夾萬＋安全網</h3>
+            <ul>
+              <li>接受爸爸／Admin 嘅 Proton Family 邀請並建立夾萬電郵。</li>
+              <li>裝好 Proton Mail、Proton Pass 同 2FAS（關閉雲端同步）。</li>
+              <li><strong>必做檢查站：</strong>將 Proton Recovery Kit 同 <span class="code-pill">.2fas</span> 備份存入 Home NAS，並寫好 1 張紙本救命紙。</li>
+            </ul>
+          </div>
+
+          <div class="phase-card p-2">
+            <span class="phase-badge">Phase 2 ・ 第 1 星期 (Week 1)</span>
+            <h3>🛑 截斷源頭・新戶口一律用別名</h3>
+            <ul>
+              <li>喺手機同電腦開好 Proton Pass 自動填寫 (Autofill)。</li>
+              <li><strong>黃金規則：</strong>由今日起，任何<strong>新登記</strong>嘅網站、網店或 App，全部用 Proton Pass 別名電郵＋自動產生強密碼，唔再畀舊 Gmail！</li>
+            </ul>
+          </div>
+
+          <div class="phase-card p-3">
+            <span class="phase-badge">Phase 3 ・ 第 2 至 4 星期 (Weeks 2–4)</span>
+            <h3>👑 保護核心資產 (Crown Jewels)</h3>
+            <ul>
+              <li>只優先搬遷最重要嘅戶口：銀行 e-Banking、Apple ID / Google 主戶口、政府智方便 (iAM Smart)、主要遊戲帳號。</li>
+              <li>逐一開啟 2FAS 雙重驗證。</li>
+              <li><strong>做完即備份：</strong>重新匯出 <span class="code-pill">.2fas</span> 備份覆蓋去 Home NAS！</li>
+            </ul>
+          </div>
+
+          <div class="phase-card p-4">
+            <span class="phase-badge">Phase 4 ・ 日常慢慢搬 (Ongoing)</span>
+            <h3>🐢 每次 2 分鐘・無痛清舊債</h3>
+            <ul>
+              <li>唔使一次過整理晒幾十個舊網店！</li>
+              <li>以後每當舊 Gmail 收到某間網店、外賣 App 或社交網站嘅電郵時，順手花 2 分鐘登入，將佢嘅電郵改成 <strong>Proton Pass 別名</strong>並換新密碼，幾個月後就自然全部升級完成。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 5: INTERACTIVE QUIZ & PERSISTENT MIGRATION CHECKLIST
+         ====================================================================== -->
+    <section id="quiz" class="guide-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker kicker-blue">STEP 5 ・ 實戰演練＋追蹤進度</span>
+          <h2>捉蟲大挑戰：識破網絡陷阱 <span class="en-badge">Spot-the-Threat Quiz</span></h2>
+          <p>試下挑戰以下 5 條香港真實情境題，睇下大家識唔識避開所有陷阱！</p>
+        </div>
+
+        <!-- INTERACTIVE MODULE 2: 5-SCENARIO QUIZ -->
+        <div class="quiz-card">
+          <div class="quiz-topbar">
+            <div>
+              <strong style="font-size: 1.08rem;">🕵️ 5 大威脅實戰測試</strong>
+              <div style="font-size: 0.88rem; color: var(--text-muted);">每題揀一個最安全嘅做法，即刻有詳細解釋</div>
+            </div>
+            <div class="quiz-score-pill" id="quizScoreBadge">得分：0 / 5</div>
+          </div>
+
+          <div class="quiz-list" id="quizContainer">
+            <!-- Rendered by JS -->
+          </div>
+
+          <div class="quiz-summary" id="quizSummary">
+            <h3 id="quizSummaryTitle" style="font-size: 1.3rem; font-weight: 900; margin-bottom: 6px;"></h3>
+            <p id="quizSummaryText" style="color: var(--text-muted); margin-bottom: 14px;"></p>
+            <button type="button" class="btn-primary" id="quizRetryBtn">🔄 再玩一次 (Retry Quiz)</button>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE MODULE 3: PERSISTENT MIGRATION CHECKLIST -->
+        <div id="checklist" class="checklist-card">
+          <div class="progress-header">
+            <div>
+              <h2 style="font-size: 1.45rem; font-weight: 900;">📋 我的搬屋進度表 <span class="en-badge">Migration Checklist</span></h2>
+              <p style="font-size: 0.92rem; color: var(--text-muted);">你剔選嘅項目會自動儲存在呢部裝置嘅瀏覽器內，隨時返嚟繼續！</p>
+            </div>
+            <div style="font-size: 1.25rem; font-weight: 900; color: var(--emerald-600);" id="checklistPercentLabel">0% 完成</div>
+          </div>
+
+          <div class="progress-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="checklistProgressBar">
+            <div class="progress-bar-fill" id="checklistProgressFill"></div>
+          </div>
+
+          <div id="checklistContainer">
+            <!-- Rendered by JS -->
+          </div>
+
+          <div class="checklist-footer">
+            <span style="font-size: 0.88rem; color: var(--text-light);">💾 已自動儲存於本機 (localStorage)</span>
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+              <button type="button" class="btn-reset" id="resetInitBtn">🗑️ 重設進度 (Reset)</button>
+              <div class="reset-confirm-bar" id="resetConfirmBar">
+                <span>確定清空所有剔號？</span>
+                <button type="button" class="btn-sm-danger" id="resetConfirmYes">確定重設</button>
+                <button type="button" class="btn-sm-cancel" id="resetConfirmNo">取消</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>🛡️ <strong>屋企人網絡安全與電郵升級指南</strong>・專為家庭設計，可 100% 離線打開使用。</p>
+      <p style="margin-top: 4px; font-size: 0.84rem;">安全唔係一次過做到完美，而係建立正確習慣——有唔明隨時問屋企 Admin！</p>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       JAVASCRIPT: INTERACTIVE MODULES & LOCALSTORAGE PERSISTENCE
+       ======================================================================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* ----------------------------------------------------------------------
+         Safe localStorage Wrapper (Handles private browsing / sandbox limits)
+         ---------------------------------------------------------------------- */
+      const storage = {
+        get(key, fallback) {
+          try {
+            const raw = window.localStorage.getItem(key);
+            return raw ? JSON.parse(raw) : fallback;
+          } catch (e) {
+            return fallback;
+          }
+        },
+        set(key, val) {
+          try {
+            window.localStorage.setItem(key, JSON.stringify(val));
+          } catch (e) {
+            // Silently ignore if storage is unavailable
+          }
+        }
+      };
+
+      /* ----------------------------------------------------------------------
+         MODULE 1: "呢個情況用邊個 Email？" Interactive Picker
+         ---------------------------------------------------------------------- */
+      const pickerScenarios = [
+        {
+          id: "bank",
+          icon: "🏦",
+          label: "銀行 e-Banking",
+          tierClass: "res-tier1",
+          tierBadge: "第 1 層：夾萬電郵 (Vault Email)",
+          reason: "銀行涉及真金白銀，必須綁定你最機密、絕唔對外公開嘅 Proton Mail 核心地址，配合獨立強密碼同 2FAS，確保唔會受外界網站資料外洩影響。",
+          example: "mint.otter47@proton.me"
+        },
+        {
+          id: "hktvmall",
+          icon: "🛒",
+          label: "HKTVmall / 網購",
+          tierClass: "res-tier2",
+          tierBadge: "第 2 層：服務別名 (Service Alias)",
+          reason: "網購平台最常寄推廣電郵，亦較常成為黑客攻擊目標。用 Proton Pass 生一個專屬別名，收單據一樣方便，日後有垃圾郵件隨時 1 秒熄掣。",
+          example: "hktvmall.k9p2x@passmail.net"
+        },
+        {
+          id: "gaming",
+          icon: "🎮",
+          label: "Roblox / Steam / Discord",
+          tierClass: "res-tier2",
+          tierBadge: "第 2 層：服務別名 (Service Alias)",
+          reason: "遊戲同 Discord 係黑客同釣魚騙案嘅重災區！每個遊戲平台用獨立別名＋獨立密碼＋2FAS，就算其中一個帳號被針對，完全唔會連累屋企電郵或其他遊戲。",
+          example: "roblox.m4t8q@passmail.net"
+        },
+        {
+          id: "school",
+          icon: "🏫",
+          label: "學校通告",
+          tierClass: "res-tier3",
+          tierBadge: "第 3 層：日常 / 舊 Gmail (Legacy Gmail)",
+          reason: "學校老師、家長群組同通告屬於現實世界嘅人際聯絡，留喺用開嘅日常 Gmail 最方便，唔需要暴露你嘅夾萬電郵。",
+          example: "yourname.family@gmail.com"
+        },
+        {
+          id: "friends",
+          icon: "👨‍👩‍👦",
+          label: "屋企人 / 朋友聯絡",
+          tierClass: "res-tier3",
+          tierBadge: "第 3 層：日常 / 舊 Gmail (Legacy Gmail)",
+          reason: "同親友分享相片、行程或聯絡用日常 Gmail 就好。只要記住將來唔好再用呢個 Gmail 註冊新網站或綁銀行。",
+          example: "yourname.family@gmail.com"
+        },
+        {
+          id: "wifi",
+          icon: "📶",
+          label: "商場免費 Wi-Fi",
+          tierClass: "res-tier2",
+          tierBadge: "第 2 層：服務別名 (Service Alias)",
+          reason: "商場或咖啡店免費 Wi-Fi 成日要你填 Email 先用到，之後會瘋狂寄廣告。用一個 Proton Pass 別名頂上，連完 Wi-Fi 甚至可以直接熄咗個別名！",
+          example: "mallwifi.x7r3n@passmail.net"
+        },
+        {
+          id: "iamsmart",
+          icon: "🏛️",
+          label: "政府智方便 (iAM Smart)",
+          tierClass: "res-tier1",
+          tierBadge: "第 1 層：夾萬電郵 (Vault Email)",
+          reason: "政府服務同個人身份證資料屬於最高級別核心資產，應該綁定你嘅第 1 層 Proton Mail 夾萬電郵，穩妥又長久。",
+          example: "mint.otter47@proton.me"
+        },
+        {
+          id: "streaming",
+          icon: "🍕",
+          label: "Netflix / 外賣 App",
+          tierClass: "res-tier2",
+          tierBadge: "第 2 層：服務別名 (Service Alias)",
+          reason: "串流影音同外賣 App（Keeta / Foodpanda 等）都係商業服務，每個用獨立 Proton Pass 別名＋隨機密碼，安全又乾淨。",
+          example: "foodapp.w2v9c@passmail.net"
+        }
+      ];
+
+      const pickerButtonsEl = document.getElementById("pickerButtons");
+      const pickerResultEl = document.getElementById("pickerResult");
+
+      function renderPickerResult(scenario) {
+        pickerResultEl.className = "picker-result " + scenario.tierClass;
+        pickerResultEl.innerHTML = `
+          <span class="picker-res-badge">${scenario.tierBadge}</span>
+          <h4 style="font-size: 1.12rem; font-weight: 900; margin-bottom: 6px;">
+            ${scenario.icon} 情景：${scenario.label}
+          </h4>
+          <p style="font-size: 0.96rem; color: var(--text-main);">${scenario.reason}</p>
+          <div class="picker-example-box">
+            <strong>📌 示範電郵地址：</strong> <span class="code-pill">${scenario.example}</span>
+          </div>
+        `;
+      }
+
+      pickerScenarios.forEach((sc, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "picker-btn" + (idx === 0 ? " active" : "");
+        btn.innerHTML = `<span>${sc.icon}</span><span>${sc.label}</span>`;
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".picker-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderPickerResult(sc);
+        });
+        pickerButtonsEl.appendChild(btn);
+      });
+      renderPickerResult(pickerScenarios[0]);
+
+      /* ----------------------------------------------------------------------
+         DEVICE SWITCHER (Persisted in localStorage)
+         ---------------------------------------------------------------------- */
+      const DEVICE_KEY = "family_sec_device_pref_v1";
+      const tabBtns = document.querySelectorAll(".device-tab-btn");
+      const panels = {
+        iphone: document.getElementById("panel-iphone"),
+        android: document.getElementById("panel-android")
+      };
+
+      function setDevice(device) {
+        const target = device === "android" ? "android" : "iphone";
+        tabBtns.forEach((btn) => {
+          const isActive = btn.dataset.device === target;
+          btn.classList.toggle("active", isActive);
+          btn.setAttribute("aria-selected", String(isActive));
+        });
+        Object.keys(panels).forEach((key) => {
+          panels[key].classList.toggle("active", key === target);
+        });
+        storage.set(DEVICE_KEY, target);
+      }
+
+      tabBtns.forEach((btn) => {
+        btn.addEventListener("click", () => setDevice(btn.dataset.device));
+      });
+      setDevice(storage.get(DEVICE_KEY, "iphone"));
+
+      /* ----------------------------------------------------------------------
+         MODULE 2: 5-SCENARIO "SPOT THE THREAT" QUIZ
+         ---------------------------------------------------------------------- */
+      const quizData = [
+        {
+          tag: "情境 1 ・ AI 釣魚 SMS",
+          question: "你收到一條發送人係「SF-Express」（開頭無 # 號）嘅 SMS，話你件包裹地址有誤，叫你撳入連結補交 $18 運費，你應該點做？",
+          options: [
+            "得 $18 蚊好少事，快手撳連結入信用卡畀錢，免得退件。",
+            "唔撳 SMS 入面嘅連結，直接刪訊息；如果真係有網購，自己打開官方順豐 App 查件。",
+            "回覆條 SMS 問佢係咪真嘅。"
+          ],
+          correct: 1,
+          explanation: "正確！香港已登記嘅官方企業短訊開頭會有「#」號（例如 #SFExpress）。就算有 # 號都唔好亂撳連結，自己開官方 App 查先最安全。"
+        },
+        {
+          tag: "情境 2 ・ 資料外洩與密碼重用",
+          question: "新聞報道一間你兩年前買過嘢嘅細網店被黑客偷走資料庫。如果當年你用咗同銀行一樣嘅 Gmail 同密碼登記，會有咩風險？",
+          options: [
+            "無所謂，黑客只係偷咗細網店資料，唔會影響我銀行。",
+            "極高風險！黑客會用程式將外洩嘅 Gmail＋密碼去撞我嘅銀行同主電郵（骨牌效應），必須立即改用獨立密碼並開啟 2FAS。",
+            "只要我刪除細網店啲廣告電郵就安全。"
+          ],
+          correct: 1,
+          explanation: "無錯！呢個就係「撞庫／骨牌效應」。只要每個網站都用 Proton Pass 嘅獨立別名同獨立強密碼，細網店出事就完全傷唔到你其他戶口。"
+        },
+        {
+          tag: "情境 3 ・ 假登入網頁",
+          question: "有人喺 WhatsApp 傳條連結畀你領取現金券，撳入去見到網址係 payme-hk-verify.com，介面同正版一模一樣，但 Proton Pass 無彈出自動填寫密碼，原因係咩？",
+          options: [
+            "Proton Pass 壞咗，我自己手動打密碼登入就得。",
+            "呢個好大機會係假冒釣魚網站！因為網址唔係官方正版，Proton Pass 認唔出所以拒絕自動填寫，應立即關閉網頁。",
+            "應該係網絡慢，等 10 秒再手動入資料。"
+          ],
+          correct: 1,
+          explanation: "好醒目！Proton Pass 嘅自動填寫 (`Autofill`) 係你嘅防假網雷達——假網址就算抄到介面 100% 似，Proton Pass 都唔會幫你填密碼！"
+        },
+        {
+          tag: "情境 4 ・ 製造恐慌與冒充陷阱",
+          question: "突然有 WhatsApp 朋友（或者 Discord 隊友）急急腳傳訊息話：「我部機壞咗登入唔到，啱啱唔小心寄咗個 6 位數驗證碼去你電話，快啲截圖 Send 畀我！」你應該點算？",
+          options: [
+            "即刻拒絕！佢嘅帳號可能已被盜用，呢個 6 位碼其實係用嚟搶走我嘅帳號，直接打電話或真人確認。",
+            "佢係我熟朋友，幫下佢手 Send 畀佢無妨。",
+            "叫佢講聲多謝先 Send 畀佢。"
+          ],
+          correct: 0,
+          explanation: "答啱晒！任何 6 位數驗證碼 (`OTP`) 都等同你戶口嘅鎖匙，永遠唔可以轉發或截圖畀任何人（就算對方顯示係朋友或屋企人名字）。"
+        },
+        {
+          tag: "情境 5 ・ Cookie 劫持 (Session Theft)",
+          question: "YouTube 有條片送「免費 Roblox 稀有 Skin / 外掛程式」，教人下載一個 .exe 檔或裝一個不明 Chrome 擴充功能。同學話：「我開咗 2FA 好安全，裝嚟試下無問題啦！」佢講得啱唔啱？",
+          options: [
+            "啱，只要開咗 2FA，黑客就算有程式都入唔到我個戶口。",
+            "錯！惡意程式或可疑擴充功能會直接偷走瀏覽器入面已登入嘅 Cookie（好似複製樂園手帶），直接繞過密碼同 2FA 搶走戶口！",
+            "只要唔好入密碼，淨係裝 Chrome 擴充功能就絕對安全。"
+          ],
+          correct: 1,
+          explanation: "滿分觀念！2FA 守得住大門，但守唔住你自己放隻木馬入屋偷「Cookie 手帶」。記住防 Cookie 劫持三大鐵則：絕不裝不明外掛、破解檔或奇怪擴充功能！"
+        }
+      ];
+
+      const quizContainer = document.getElementById("quizContainer");
+      const quizScoreBadge = document.getElementById("quizScoreBadge");
+      const quizSummary = document.getElementById("quizSummary");
+      const quizSummaryTitle = document.getElementById("quizSummaryTitle");
+      const quizSummaryText = document.getElementById("quizSummaryText");
+      const quizRetryBtn = document.getElementById("quizRetryBtn");
+
+      let quizAnswered = 0;
+      let quizScore = 0;
+
+      function renderQuiz() {
+        quizAnswered = 0;
+        quizScore = 0;
+        quizScoreBadge.textContent = "得分：0 / " + quizData.length;
+        quizSummary.classList.remove("show");
+        quizContainer.innerHTML = "";
+
+        quizData.forEach((item, qIdx) => {
+          const card = document.createElement("div");
+          card.className = "q-item";
+
+          const tag = document.createElement("span");
+          tag.className = "q-tag";
+          tag.textContent = item.tag;
+
+          const title = document.createElement("div");
+          title.className = "q-title";
+          title.textContent = `Q${qIdx + 1}. ${item.question}`;
+
+          const optsWrap = document.createElement("div");
+          optsWrap.className = "q-options";
+
+          const feedback = document.createElement("div");
+          feedback.className = "q-feedback";
+
+          item.options.forEach((optText, oIdx) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "q-opt-btn";
+            btn.textContent = optText;
+
+            btn.addEventListener("click", () => {
+              const allBtns = optsWrap.querySelectorAll(".q-opt-btn");
+              allBtns.forEach((b, i) => {
+                b.disabled = true;
+                if (i === item.correct) {
+                  b.classList.add("opt-correct");
+                }
+              });
+
+              quizAnswered++;
+              if (oIdx === item.correct) {
+                quizScore++;
+                feedback.className = "q-feedback show fb-ok";
+                feedback.innerHTML = `<strong>✅ 答啱咗！</strong> ${item.explanation}`;
+              } else {
+                btn.classList.add("opt-wrong");
+                feedback.className = "q-feedback show fb-bad";
+                feedback.innerHTML = `<strong>❌ 差啲中招！</strong> ${item.explanation}`;
+              }
+
+              quizScoreBadge.textContent = `得分：${quizScore} / ${quizData.length}`;
+
+              if (quizAnswered === quizData.length) {
+                showQuizSummary();
+              }
+            });
+
+            optsWrap.appendChild(btn);
+          });
+
+          card.appendChild(tag);
+          card.appendChild(title);
+          card.appendChild(optsWrap);
+          card.appendChild(feedback);
+          quizContainer.appendChild(card);
+        });
+      }
+
+      function showQuizSummary() {
+        quizSummary.classList.add("show");
+        if (quizScore === quizData.length) {
+          quizSummaryTitle.textContent = "🏆 滿分通關！屋企網絡安全守護神！";
+          quizSummaryText.textContent = "5 題全部答啱！你已經完全掌握防釣魚、防撞庫同防 Cookie 劫持嘅核心心法。";
+        } else if (quizScore >= 3) {
+          quizSummaryTitle.textContent = `👏 好叻呀！攞到 ${quizScore} / ${quizData.length} 分！`;
+          quizSummaryText.textContent = "大部分陷阱都呃你唔到，可以再睇下啱啱答錯嗰幾題嘅解釋，再挑戰滿分！";
+        } else {
+          quizSummaryTitle.textContent = `💪 攞到 ${quizScore} / ${quizData.length} 分，繼續加油！`;
+          quizSummaryText.textContent = "唔緊要，實戰前先喺度中招係最好嘅練習！重溫一下上面 5 大威脅，再玩一次就一定識破！";
+        }
+      }
+
+      quizRetryBtn.addEventListener("click", renderQuiz);
+      renderQuiz();
+
+      /* ----------------------------------------------------------------------
+         MODULE 3: PERSISTENT MIGRATION & BACKUP CHECKLIST
+         ---------------------------------------------------------------------- */
+      const CHECKLIST_KEY = "family_sec_checklist_v1";
+
+      const checklistGroups = [
+        {
+          title: "🏗️ Phase 1：第 1 日・起好夾萬與防鎖死安全網",
+          items: [
+            { id: "p1_1", text: "接受爸爸／Admin 嘅 Proton Family 家庭邀請連結" },
+            { id: "p1_2", text: "用「2 個無關英文字＋隨機數字」建立夾萬電郵 (@proton.me)" },
+            { id: "p1_3", text: "安裝 Proton Mail、Proton Pass 同 2FAS Auth" },
+            { id: "p1_4", text: "喺 2FAS 關閉雲端同步 (iCloud Sync / Google Drive Sync)" },
+            { id: "p1_5", text: "【必做】將 Proton Recovery Kit 同加密 .2fas 備份檔存入 Home NAS（與 Admin 確認）" },
+            { id: "p1_6", text: "【必做】寫好／印出 1 張「紙本救命紙」(Proton Recovery Phrase) 鎖喺屋企安全地方" }
+          ]
+        },
+        {
+          title: "🛑 Phase 2：第 1 星期・截斷舊習慣",
+          items: [
+            { id: "p2_1", text: "喺手機（iPhone / Android）開啟 Proton Pass 自動填寫 (Autofill)" },
+            { id: "p2_2", text: "（如有用電腦）喺 Chrome / Edge 安裝正版 Proton Pass 擴充功能" },
+            { id: "p2_3", text: "成功用 Proton Pass 嘅「服務別名＋強密碼」註冊至少 1 個新網站／App" }
+          ]
+        },
+        {
+          title: "👑 Phase 3：第 2–4 星期・保護核心資產",
+          items: [
+            { id: "p3_1", text: "將銀行 e-Banking、Apple ID / Google 主戶口、智方便轉用夾萬電郵或強密碼" },
+            { id: "p3_2", text: "將主要遊戲／社交帳號（如 Roblox / Steam / Discord）轉用 Proton Pass 別名並開啟 2FAS" },
+            { id: "p3_3", text: "新增完重要戶口嘅 2FA 後，立即重新匯出 .2fas 備份存入 Home NAS" }
+          ]
+        },
+        {
+          title: "🐢 Phase 4：日常習慣與每半年備份",
+          items: [
+            { id: "p4_1", text: "每當舊 Gmail 收到舊網店電郵，順手花 2 分鐘轉成 Proton Pass 別名＋新密碼" },
+            { id: "p4_2", text: "喺手機日曆設定「每半年一次 (6 個月)」提醒：重新匯出 .2fas 備份去 Home NAS" }
+          ]
+        }
+      ];
+
+      const checklistContainer = document.getElementById("checklistContainer");
+      const checklistPercentLabel = document.getElementById("checklistPercentLabel");
+      const checklistProgressFill = document.getElementById("checklistProgressFill");
+      const checklistProgressBar = document.getElementById("checklistProgressBar");
+      const navProgressText = document.getElementById("navProgressText");
+
+      let checkedState = storage.get(CHECKLIST_KEY, {});
+
+      function getAllItemIds() {
+        return checklistGroups.flatMap((g) => g.items.map((i) => i.id));
+      }
+
+      function updateProgressUI() {
+        const allIds = getAllItemIds();
+        const doneCount = allIds.filter((id) => Boolean(checkedState[id])).length;
+        const pct = Math.round((doneCount / allIds.length) * 100);
+
+        checklistPercentLabel.textContent = `${pct}% 完成 (${doneCount}/${allIds.length})`;
+        checklistProgressFill.style.width = `${pct}%`;
+        checklistProgressBar.setAttribute("aria-valuenow", String(pct));
+        navProgressText.textContent = `${pct}%`;
+      }
+
+      function renderChecklist() {
+        checklistContainer.innerHTML = "";
+
+        checklistGroups.forEach((group) => {
+          const gWrap = document.createElement("div");
+          gWrap.className = "check-group";
+
+          const gTitle = document.createElement("div");
+          gTitle.className = "check-group-title";
+          gTitle.textContent = group.title;
+          gWrap.appendChild(gTitle);
+
+          group.items.forEach((item) => {
+            const label = document.createElement("label");
+            label.className = "check-item" + (checkedState[item.id] ? " checked" : "");
+
+            const cb = document.createElement("input");
+            cb.type = "checkbox";
+            cb.checked = Boolean(checkedState[item.id]);
+
+            const textSpan = document.createElement("span");
+            textSpan.className = "check-text";
+            textSpan.textContent = item.text;
+
+            cb.addEventListener("change", () => {
+              checkedState[item.id] = cb.checked;
+              label.classList.toggle("checked", cb.checked);
+              storage.set(CHECKLIST_KEY, checkedState);
+              updateProgressUI();
+            });
+
+            label.appendChild(cb);
+            label.appendChild(textSpan);
+            gWrap.appendChild(label);
+          });
+
+          checklistContainer.appendChild(gWrap);
+        });
+
+        updateProgressUI();
+      }
+
+      /* Non-blocking Reset Confirmation (No window.confirm) */
+      const resetInitBtn = document.getElementById("resetInitBtn");
+      const resetConfirmBar = document.getElementById("resetConfirmBar");
+      const resetConfirmYes = document.getElementById("resetConfirmYes");
+      const resetConfirmNo = document.getElementById("resetConfirmNo");
+
+      resetInitBtn.addEventListener("click", () => {
+        resetConfirmBar.classList.add("show");
+      });
+
+      resetConfirmNo.addEventListener("click", () => {
+        resetConfirmBar.classList.remove("show");
+      });
+
+      resetConfirmYes.addEventListener("click", () => {
+        checkedState = {};
+        storage.set(CHECKLIST_KEY, checkedState);
+        resetConfirmBar.classList.remove("show");
+        renderChecklist();
+      });
+
+      renderChecklist();
+    })();
+  </script>
+</body>
+</html>
