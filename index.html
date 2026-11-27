@@ -712,6 +712,51 @@
     .kr-proton .keyring-sub { color: #6d28d9; }
     .kr-2fas .keyring-sub { color: #2563eb; }
 
+    .keyring-card.kr-passkey {
+      background: #ecfdf5;
+      border-color: #059669;
+    }
+
+    .kr-passkey .keyring-title { color: #065f46; }
+    .kr-passkey .keyring-sub { color: #059669; }
+
+    /* 2FA Tiered Split Comparison Box */
+    .tfa-split-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .tfa-split-card {
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      border: 2px solid transparent;
+    }
+
+    .tfa-split-card.tfa-tier1 {
+      background: #eff6ff;
+      border-color: #60a5fa;
+    }
+
+    .tfa-split-card.tfa-tier2 {
+      background: #f5f3ff;
+      border-color: #c4b5fd;
+    }
+
+    .tfa-split-badge {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 900;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .tfa-tier1 .tfa-split-badge { background: var(--blue-600); }
+    .tfa-tier2 .tfa-split-badge { background: var(--purple-600); }
+
     .keyring-plus {
       width: 52px;
       height: 52px;
@@ -726,6 +771,45 @@
       align-self: center;
       flex-shrink: 0;
       box-shadow: 0 6px 14px rgba(245, 158, 11, 0.35);
+    }
+
+    /* AI Era Defense Callout Card */
+    .ai-defense-card {
+      margin-top: 18px;
+      background: linear-gradient(135deg, #f5f3ff 0%, #eff6ff 100%);
+      border: 2px solid #8b5cf6;
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .ai-defense-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .ai-defense-item {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #ddd6fe;
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .ai-badge {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      background: #6d28d9;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 0.84rem;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
     }
 
     .threat-box {
@@ -1644,6 +1728,14 @@
         grid-template-columns: repeat(3, 1fr);
       }
 
+      .ai-defense-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .tfa-split-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
       .golden-rule-item {
         flex-direction: column;
       }
@@ -1874,11 +1966,11 @@
             </div>
             <div class="threat-box trick">
               <span class="threat-box-title">🎭 點樣呃你 (How It Tricks You)</span>
-              假冒 WhatsApp 朋友或 Discord 隊友叫你轉發「6 位數驗證碼」，或者送假「免費 Discord Nitro」，又或者扮銀行話你戶口 2 小時內封鎖，逼你心急做錯決定。
+              假冒 WhatsApp 朋友或 Discord 隊友叫你轉發「6 位數驗證碼」，或者送假「免費 Discord Nitro」；最新 AI 騙案更可以<strong>複製屋企人把聲甚至視像樣貌</strong>，喺電話入面急call叫你轉帳，令傳統「睇錯別字」防線失效。
             </div>
             <div class="threat-box defend">
               <span class="threat-box-title">🛡️ 點樣防範 (How to Defend)</span>
-              <strong>驗證碼 (OTP) 永遠唔可以畀任何人</strong>（連屋企人或客服都唔會問你拎）。遇到朋友急借錢或問驗證碼，直接打電話／講聲確認真人。
+              <strong>驗證碼 (OTP) 永遠唔可以畀任何人</strong>。屋企人之間預先約定一個<strong>「家庭暗號」<span class="en-badge">Family Safe-Word</span></strong>，凡係電話／視像急借錢或問資料，先對暗號或掛線打返對方常用電話確認。
             </div>
           </article>
 
@@ -1958,43 +2050,43 @@
               <div>絕不在共用或打機電腦登入「夾萬電郵」或銀行戶口——請用手機官方 App 或獨立乾淨的瀏覽器設定檔 <span class="en-badge">Browser Profile</span>，用完銀行務必按「登出 <span class="en-badge">Log Out</span>」。</div>
             </li>
           </ul>
+
+          <div style="margin-top: 14px; padding: 14px 16px; border-radius: var(--radius-md); background: rgba(255,255,255,0.92); border: 1.5px dashed #f43f5e; font-size: 0.94rem;">
+            <strong>🛡️ 系統防線加固（幫 12 歲小朋友部機加多把鎖）：</strong><br>
+            • <strong>Windows 電腦：</strong>日常登入帳戶設為<strong>「標準使用者 <span class="en-badge">Standard User</span>（非管理員）」</strong>，就算誤按不明 <span class="code-pill">.exe</span> 亦無法靜悄悄修改系統，並保持 Windows Defender 與自動更新開啟。<br>
+            • <strong>Android 手機：</strong>喺系統設定確保關閉 Chrome、WhatsApp、Discord 等 App 的<strong>「安裝不明應用程式 <span class="en-badge">Install unknown apps / .apk</span>」</strong>權限。
+          </div>
+        </div>
+
+        <!-- AI Era Two Key Defenses Callout -->
+        <div class="ai-defense-card">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <span style="font-size: 1.75rem;" aria-hidden="true">🤖</span>
+            <div>
+              <h3 style="font-size: 1.22rem; font-weight: 900; color: #4c1d95;">AI 時代兩大防線 <span class="en-badge">AI-Era Defenses</span></h3>
+              <p style="font-size: 0.92rem; color: var(--text-muted);">AI 令騙徒成本接近零，大人同小朋友用 AI 工具時亦要守住私隱底線：</p>
+            </div>
+          </div>
+
+          <div class="ai-defense-grid">
+            <div class="ai-defense-item">
+              <span class="ai-badge">防線 1 ・ 聲紋與視像偽造</span>
+              <strong style="font-size: 1.02rem; color: #1e293b;">建立「家庭暗號」<span class="en-badge">Family Safe-Word</span></strong>
+              <p style="font-size: 0.93rem; color: var(--text-muted);">現時 AI 只需幾秒錄音就可以模仿屋企人把聲打電話。如果有人喺電話或視像聲稱「發生意外／急需過數／要驗證碼」，即刻問<strong>只有屋企人先知嘅秘密暗號</strong>（例如：第一隻寵物名＋最鍾意食嘅點心），答唔出即刻收線！</p>
+            </div>
+
+            <div class="ai-defense-item">
+              <span class="ai-badge">防線 2 ・ AI 聊天機械人私隱</span>
+              <strong style="font-size: 1.02rem; color: #1e293b;">切勿向公開 AI 貼上敏感資料 <span class="en-badge">AI Chatbot Privacy</span></strong>
+              <p style="font-size: 0.93rem; color: var(--text-muted);">用 ChatGPT、Gemini 等公開 AI 幫手寫信或做功課好方便，但<strong>絕對唔可以貼上</strong>身份證號碼、銀行月結單、住址、任何密碼，或者 Proton 救命恢復碼，避免敏感資料留喺外部伺服器。</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-        <!-- Full-Width Responsive 3-Tier Email Architecture Diagram -->
-        <div class="diagram-card">
-          <div class="arch-flow" role="img" aria-label="三層電郵風險隔離架構圖">
-            <!-- Tier 1 -->
-            <div class="arch-tier at-1">
-              <div>
-                <span class="arch-pill">第 1 層：夾萬電郵</span>
-                <div class="arch-title">🏦 Vault Email</div>
-                <div class="arch-sub">Proton Mail 核心地址</div>
-                <ul class="arch-points">
-                  <li>銀行 e-Banking / 智方便</li>
-                  <li>Apple ID / Google 主戶口</li>
-                </ul>
-              </div>
-              <div class="arch-rule">🔒 絕不公開、絕不俾商戶</div>
-            </div>
-
-            <!-- Divider 1 -->
-            <div class="arch-divider" aria-hidden="true">
-              <div class="arch-divider-icon">🛡️</div>
-            </div>
-
-            <!-- Tier 2 -->
-            <div class="arch-tier at-2">
-              <div>
-                <span class="arch-pill">第 2 層：服務別名</span>
-                <div class="arch-title">🎭 Service Aliases</div>
-                <div class="arch-sub">Proton Pass Hide-my-email</div>
-                <ul class="arch-points">
-                  <li>網購 / 外賣 / 遊戲 / 社交</li>
-                  <li>每個網站獨立別名＋獨立密碼</li>
-                </ul>
-              </div>
+    <!-- ======================================================================
+         SECTION 2: 3-TIER EMAIL ARCHITECTURE + NAMING + INTERACTIVE PICKER
               <div class="arch-rule">⚡ 有垃圾郵件？1 秒熄掣封鎖</div>
             </div>
 
@@ -2101,38 +2193,73 @@
     </section>
 
     <!-- ======================================================================
-         SECTION 3: WHY 2FAS + MANDATORY RECOVERY SAFETY NET
+         SECTION 3: PASSKEY, 2FAS & MANDATORY RECOVERY SAFETY NET
          ====================================================================== -->
     <section id="safety-net" class="guide-section">
       <div class="container">
         <div class="section-header">
-          <span class="section-kicker kicker-amber">STEP 3 ・ 雙重驗證與救命安全網</span>
-          <h2>點解要用 2FAS？同埋「防鎖死」安全網 <span class="en-badge">2FAS &amp; Recovery Safety Net</span></h2>
-          <p>搬遷任何重要戶口之前，我哋要先做好雙重鎖，並確保萬一唔見電話或者唔記得密碼，屋企人永遠都可以安全救返個戶口。</p>
+          <span class="section-kicker kicker-amber">STEP 3 ・ 通行密鑰、2FAS 與救命安全網</span>
+          <h2>按風險分級放 2FA 與「防鎖死」安全網 <span class="en-badge">Tiered 2FA, Passkeys &amp; Recovery</span></h2>
+          <p>Proton Pass 本身都有內置 2FA，點解仲要裝多一個 <strong>2FAS</strong> App？我哋採用最實用嘅<strong>「按風險分級策略」</strong>：重要戶口分開鎖最安全，日常網購用內置 2FA 最順手！</p>
         </div>
 
         <div class="safety-grid">
-          <!-- Why 2FAS separate from Proton Pass SVG Card -->
+          <!-- Practical Middle Ground: Tiered 2FA & Separate Keyrings Card -->
           <div class="card">
-            <h3 style="font-size: 1.18rem; font-weight: 900; margin-bottom: 10px;">🔑 唔好將大門鎖匙同夾萬密碼放埋一齊 <span class="en-badge">Separate Keyrings</span></h3>
-            <p style="color: var(--text-muted); font-size: 0.96rem; margin-bottom: 14px;">
-              大家可能會問：「Proton Pass 自己都有 2FA 功能，點解仲要裝多一個 <strong>2FAS</strong> App？」原因好簡單——如果所有密碼同 6 位數驗證碼 (`2FA`) 都放喺同一個 App 入面，萬一有人偷到你個 Proton Pass，就等於一次過攞晒兩條鎖匙！
+            <h3 style="font-size: 1.18rem; font-weight: 900; margin-bottom: 10px;">🔑 唔好將大門鎖匙同夾萬密碼放埋一齊（按風險分級最實用） <span class="en-badge">Practical Middle Ground</span></h3>
+            <p style="color: var(--text-muted); font-size: 0.96rem; margin-bottom: 10px;">
+              <strong>點解要將核心戶口放入獨立 2FAS？</strong> 如果所有密碼同 6 位數驗證碼 (<strong>2FA</strong>) 都放喺同一個 App 入面，萬一電腦中毒或者 Proton Pass 處於解鎖狀態被人偷睇，黑客就等於一次過攞晒兩條鎖匙（單點故障 <span class="en-badge">Single Point of Failure</span>）；而且登入 Proton 夾萬本身亦必須靠外部 2FAS 驗證！
             </p>
+            <p style="color: var(--text-muted); font-size: 0.96rem; margin-bottom: 14px;">
+              <strong>但日常網購唔使搞到咁麻煩：</strong> 我哋採取<strong>「高風險分開鎖、低風險求順手」</strong>嘅平衡做法——日常網站因為已經用咗獨立別名電郵隔離，可以直接用 <strong>Proton Pass 內置 2FA</strong>（自動填完密碼會自動複製 6 位碼，唔使轉 App）；至於大支援網站（Apple ID / Google）就優先用防釣魚最強嘅 <strong>Passkey</strong>（存入 Proton Pass）。
+            </p>
+
             <div class="threat-svg-box" style="background: #fffbeb; border-color: #fcd34d;">
-              <svg viewBox="0 0 560 110" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Proton Pass 與 2FAS 分開存放示意圖">
-                <rect x="12" y="16" width="210" height="78" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.5"/>
-                <text x="117" y="44" text-anchor="middle" fill="#5b21b6" font-size="13" font-weight="900">🔐 Proton Pass</text>
-                <text x="117" y="64" text-anchor="middle" fill="#4c1d95" font-size="11">管「電郵別名 ＋ 登入密碼」</text>
-                <text x="117" y="80" text-anchor="middle" fill="#6d28d9" font-size="10.5" font-weight="700">（第 1 條鎖匙）</text>
+              <!-- Full-Width Responsive 3-Pillar Authentication Diagram -->
+              <div class="keyring-flow" role="img" aria-label="Passkey、Proton Pass 與 2FAS 分級配合示意圖">
+                <div class="keyring-card kr-passkey">
+                  <div class="keyring-title">🗝️ Passkey 通行密鑰</div>
+                  <div class="keyring-desc">綁死真網站網址 <span class="en-badge">Domain Binding</span><br>假釣魚網 100% 呃唔到</div>
+                  <div class="keyring-sub">（支援就優先開・存入 Proton Pass）</div>
+                </div>
 
-                <circle cx="280" cy="55" r="22" fill="#f59e0b"/>
-                <text x="280" y="61" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="900">＋</text>
+                <div class="keyring-plus" aria-hidden="true">＋</div>
 
-                <rect x="338" y="16" width="210" height="78" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
-                <text x="443" y="44" text-anchor="middle" fill="#1e40af" font-size="13" font-weight="900">📱 2FAS App</text>
-                <text x="443" y="64" text-anchor="middle" fill="#1e3a8a" font-size="11">獨立管「每 30 秒變一次 6 位碼」</text>
-                <text x="443" y="80" text-anchor="middle" fill="#2563eb" font-size="10.5" font-weight="700">（第 2 條鎖匙・分開放最安全）</text>
-              </svg>
+                <div class="keyring-card kr-proton">
+                  <div class="keyring-title">🔐 Proton Pass</div>
+                  <div class="keyring-desc">管「別名 ＋ 強密碼 ＋ Passkey」<br>兼管<strong>日常網站內置 2FA</strong>（自動複製）</div>
+                  <div class="keyring-sub">（第 1 條鎖匙・日常登入最順手）</div>
+                </div>
+
+                <div class="keyring-plus" aria-hidden="true">＋</div>
+
+                <div class="keyring-card kr-2fas">
+                  <div class="keyring-title">📱 獨立 2FAS App</div>
+                  <div class="keyring-desc">專門保護<strong>核心資產</strong>嘅 6 位驗證碼<br>鎖喺手機 Face ID / 指紋後面</div>
+                  <div class="keyring-sub">（第 2 條鎖匙・同電腦完全隔離）</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Two-Column Comparison: Which goes to 2FAS vs Proton Pass Built-in 2FA -->
+            <div class="tfa-split-grid">
+              <div class="tfa-split-card tfa-tier1">
+                <span class="tfa-split-badge">📱 必須放入獨立 2FAS App（或用 Passkey）</span>
+                <h4 style="font-size: 1.06rem; font-weight: 900; color: #1e3a8a; margin-bottom: 6px;">核心資產 <span class="en-badge">Tier 1 Crown Jewels</span></h4>
+                <ul style="padding-left: 18px; color: var(--text-main); font-size: 0.93rem;">
+                  <li><strong>適用戶口：</strong>Proton 夾萬主戶口、銀行 e-Banking、Apple ID / Google 主戶口、Steam / Roblox / Discord 主帳號。</li>
+                  <li><strong>點解咁做：</strong>一旦失守後果最嚴重；放喺手機獨立 2FAS（關閉雲端同步），就算打機電腦中毒，黑客都攞唔到第 2 道鎖匙。</li>
+                </ul>
+              </div>
+
+              <div class="tfa-split-card tfa-tier2">
+                <span class="tfa-split-badge">⚡ 可用 Proton Pass 內置 2FA</span>
+                <h4 style="font-size: 1.06rem; font-weight: 900; color: #4c1d95; margin-bottom: 6px;">日常服務 <span class="en-badge">Tier 2 Everyday Services</span></h4>
+                <ul style="padding-left: 18px; color: var(--text-main); font-size: 0.93rem;">
+                  <li><strong>適用戶口：</strong>HKTVmall / 網購平台、外賣 App、討論區、一般會員網站。</li>
+                  <li><strong>點解咁做：</strong>自動填完密碼即刻自動複製驗證碼，屋企人唔會因為嫌煩而熄咗 2FA；加上有獨立別名隔離，安全又輕鬆。</li>
+                </ul>
+              </div>
             </div>
           </div>
 
@@ -2152,31 +2279,31 @@
                 <span class="step-circle">1</span>
                 <div>
                   <strong>關閉 2FAS 雲端同步 <span class="en-badge">Cloud Sync OFF</span></strong>
-                  <p style="font-size:0.92rem; color:var(--text-muted); margin-top:4px;">第一次開 2FAS 時，請<strong>關閉</strong> <span class="code-pill">iCloud Sync</span>（iPhone）或 <span class="code-pill">Google Drive Sync</span>（Android），避免把 2FA 鎖匙放回舊雲端帳號。</p>
+                  <p style="font-size:0.92rem; color:var(--text-muted); margin-top:4px;">第一次開 2FAS 時，請<strong>關閉</strong> <span class="code-pill">iCloud Sync</span>（iPhone）或 <span class="code-pill">Google Drive Sync</span>（Android），避免把核心 2FA 鎖匙放回舊雲端帳號。</p>
                 </div>
               </div>
 
-          <!-- Why 2FAS separate from Proton Pass Card -->
-          <div class="card">
-            <h3 style="font-size: 1.18rem; font-weight: 900; margin-bottom: 10px;">🔑 唔好將大門鎖匙同夾萬密碼放埋一齊 <span class="en-badge">Separate Keyrings</span></h3>
-            <p style="color: var(--text-muted); font-size: 0.96rem; margin-bottom: 14px;">
-              大家可能會問：「Proton Pass 自己都有 2FA 功能，點解仲要裝多一個 <strong>2FAS</strong> App？」原因好簡單——如果所有密碼同 6 位數驗證碼 (<strong>2FA</strong>) 都放喺同一個 App 入面，萬一有人偷到你個 Proton Pass，就等於一次過攞晒兩條鎖匙！
-            </p>
-            <div class="threat-svg-box" style="background: #fffbeb; border-color: #fcd34d;">
-              <!-- Full-Width Responsive Separate Keyrings Diagram -->
-              <div class="keyring-flow" role="img" aria-label="Proton Pass 與 2FAS 分開存放示意圖">
-                <div class="keyring-card kr-proton">
-                  <div class="keyring-title">🔐 Proton Pass</div>
-                  <div class="keyring-desc">管「電郵別名 ＋ 登入密碼」</div>
-                  <div class="keyring-sub">（第 1 條鎖匙）</div>
+              <div class="backup-step">
+                <span class="step-circle">2</span>
+                <div>
+                  <strong>匯出加密備份至 Home NAS</strong>
+                  <p style="font-size:0.92rem; color:var(--text-muted); margin-top:4px;">將設定好密碼保護嘅 <span class="code-pill">.2fas</span> 備份檔同 Proton Recovery Kit 一齊存入 <strong>Home NAS</strong> 專用備份資料夾（同爸爸／Admin 確認儲存成功）。</p>
                 </div>
+              </div>
 
-                <div class="keyring-plus" aria-hidden="true">＋</div>
+              <div class="backup-step">
+                <span class="step-circle">3</span>
+                <div>
+                  <strong>寫好 1 張「紙本救命紙」<span class="en-badge">Recovery Sheet</span></strong>
+                  <p style="font-size:0.92rem; color:var(--text-muted); margin-top:4px;">為免發生「唔記得密碼所以連 Home NAS 都入唔到」嘅死結，請將 Proton 12 個復原英文字寫／印喺 1 張紙上，鎖喺屋企安全地方。</p>
+                </div>
+              </div>
 
-                <div class="keyring-card kr-2fas">
-                  <div class="keyring-title">📱 2FAS App</div>
-                  <div class="keyring-desc">獨立管「每 30 秒變一次 6 位碼」</div>
-                  <div class="keyring-sub">（第 2 條鎖匙・分開放最安全）</div>
+              <div class="backup-step">
+                <span class="step-circle">4</span>
+                <div>
+                  <strong>每新增核心 2FA ＋ 每半年更新 NAS 備份</strong>
+                  <p style="font-size:0.92rem; color:var(--text-muted); margin-top:4px;">每當喺 2FAS 加完銀行或主戶口，立即重新匯出 <span class="code-pill">.2fas</span> 覆蓋去 Home NAS；並喺日曆設 <strong>每 6 個月</strong> 例行檢查提醒。</p>
                 </div>
               </div>
             </div>
@@ -2221,7 +2348,7 @@
               </li>
               <li>
                 <span class="setup-step-tag">步驟 3</span>
-                <div><strong>開啟自動填寫 <span class="en-badge">AutoFill</span>：</strong>打開 iPhone <span class="code-pill">設定 → 一般 → 自動填寫與密碼 (AutoFill &amp; Passwords)</span>，開啟 <strong>Proton Pass</strong>，並將原本嘅 <strong>iCloud 密碼與鑰匙圈</strong> 剔走，避免兩個系統撞車彈出唔同密碼。</div>
+                <div><strong>開啟自動填寫與 Passkey 支援 <span class="en-badge">AutoFill &amp; Passkeys</span>：</strong>打開 iPhone <span class="code-pill">設定 → 一般 → 自動填寫與密碼 (AutoFill &amp; Passwords)</span>，開啟 <strong>Proton Pass</strong>（同時支援自動填密碼同儲存 Passkey），並將原本嘅 <strong>iCloud 密碼與鑰匙圈</strong> 剔走，避免兩個系統撞車。</div>
               </li>
               <li>
                 <span class="setup-step-tag">步驟 4</span>
@@ -2229,7 +2356,7 @@
               </li>
             </ol>
             <div class="device-tip">
-              💡 <strong>iPhone 實用貼士：</strong>以後喺 Safari 或者 App 登記新戶口時，鍵盤上面會自動彈出 Proton Pass，撳一下就可以即刻生一個新別名電郵＋超強密碼！
+              💡 <strong>iPhone 實用貼士：</strong>以後喺 Safari 或者 App 登記新戶口時，鍵盤上面會自動彈出 Proton Pass；遇到支援 <strong>Passkey</strong> 嘅大網站（如 Apple ID / Google），直接揀「儲存至 Proton Pass」，以後用 Face ID 一秒登入兼防假網！
             </div>
           </div>
 
@@ -2246,19 +2373,23 @@
               </li>
               <li>
                 <span class="setup-step-tag">步驟 3</span>
-                <div><strong>開啟 Android 自動填寫 <span class="en-badge">Autofill</span>：</strong>打開手機 <span class="code-pill">設定 → 密碼與帳戶 (Passwords &amp; Accounts) → 自動填寫服務</span>，將預設服務改為 <strong>Proton Pass</strong>。</div>
+                <div><strong>開啟 Android 自動填寫與 Passkey <span class="en-badge">Autofill &amp; Passkeys</span>：</strong>打開手機 <span class="code-pill">設定 → 密碼與帳戶 (Passwords &amp; Accounts) → 自動填寫服務</span>，將預設密碼與通行密鑰服務改為 <strong>Proton Pass</strong>。</div>
               </li>
               <li>
                 <span class="setup-step-tag">步驟 4</span>
-                <div><strong>電腦瀏覽器安裝擴充功能：</strong>喺電腦嘅 Chrome 或 Edge 官方商店安裝正版 <strong>Proton Pass Extension</strong>，並關閉瀏覽器本身「儲存密碼」功能。</div>
+                <div><strong>鎖緊 Android 裝 App 權限：</strong>喺手機設定搜尋 <span class="code-pill">安裝不明應用程式 (Install unknown apps)</span>，確保 Chrome、WhatsApp、Discord 等全部設為<strong>「不允許」</strong>，防止誤裝來歷不明嘅 <span class="code-pill">.apk</span> 檔案。</div>
               </li>
               <li>
                 <span class="setup-step-tag">步驟 5</span>
+                <div><strong>電腦瀏覽器安裝擴充功能＋標準帳戶保護：</strong>喺電腦 Chrome 或 Edge 官方商店安裝正版 <strong>Proton Pass Extension</strong>（並關閉瀏覽器內建「儲存密碼」）；同時請 Admin 將小朋友日常 Windows 登入帳戶設為<strong>「標準使用者 <span class="en-badge">Standard User</span>（非管理員）」</strong>，並保持 Windows Defender 自動更新開啟。</div>
+              </li>
+              <li>
+                <span class="setup-step-tag">步驟 6</span>
                 <div><strong>設定 2FAS：</strong>喺 Android 開 2FAS，確保關閉 <span class="code-pill">Google Drive Sync</span>，設定指紋／PIN 鎖，並匯出 <span class="code-pill">.2fas</span> 備份去 Home NAS。</div>
               </li>
             </ol>
             <div class="device-tip">
-              ⚠️ <strong>打機電腦特別提醒：</strong>千祈唔好喺平時打機或裝過唔同軟件嘅電腦上面登入「夾萬電郵」或者銀行戶口！遊戲戶口（Roblox / Steam / Discord）全部用 Proton Pass 嘅「服務別名」登入就夠安全。
+              ⚠️ <strong>打機電腦特別提醒：</strong>千祈唔好喺平時打機或裝過唔同軟件嘅電腦上面登入「夾萬電郵」或者銀行戶口！遊戲戶口（Roblox / Steam / Discord）全部用 Proton Pass 嘅「服務別名」＋ Passkey／2FAS 登入就夠安全。
             </div>
           </div>
         </div>
@@ -2279,8 +2410,8 @@
             <span class="phase-badge">Phase 2 ・ 第 1 星期 (Week 1)</span>
             <h3>🛑 截斷源頭・新戶口一律用別名</h3>
             <ul>
-              <li>喺手機同電腦開好 Proton Pass 自動填寫 (Autofill)。</li>
-              <li><strong>黃金規則：</strong>由今日起，任何<strong>新登記</strong>嘅網站、網店或 App，全部用 Proton Pass 別名電郵＋自動產生強密碼，唔再畀舊 Gmail！</li>
+              <li>喺手機同電腦開好 Proton Pass 自動填寫 (Autofill) 與 Passkey 支援，並完成 Windows 標準帳戶／Android 封鎖不明 <span class="code-pill">.apk</span> 檢查。</li>
+              <li><strong>黃金規則：</strong>由今日起，任何<strong>新登記</strong>嘅日常網站或 App，一律用 Proton Pass 別名電郵＋自動產生強密碼；如果網站有 2FA，可以直接順手存入 <strong>Proton Pass 內置 2FA</strong>，登入超快！</li>
             </ul>
           </div>
 
@@ -2288,9 +2419,9 @@
             <span class="phase-badge">Phase 3 ・ 第 2 至 4 星期 (Weeks 2–4)</span>
             <h3>👑 保護核心資產 (Crown Jewels)</h3>
             <ul>
-              <li>只優先搬遷最重要嘅戶口：銀行 e-Banking、Apple ID / Google 主戶口、政府智方便 (iAM Smart)、主要遊戲帳號。</li>
-              <li>逐一開啟 2FAS 雙重驗證。</li>
-              <li><strong>做完即備份：</strong>重新匯出 <span class="code-pill">.2fas</span> 備份覆蓋去 Home NAS！</li>
+              <li>只優先搬遷最重要嘅核心戶口：銀行 e-Banking、Apple ID / Google 主戶口、政府智方便 (iAM Smart)、主要遊戲帳號（Steam / Roblox / Discord）。</li>
+              <li>支援 <strong>Passkey</strong> 嘅戶口（如 Apple ID / Google）優先開啟 Passkey 並存入 Proton Pass；其餘核心戶口嘅 6 位數驗證碼則放入<strong>獨立 2FAS App</strong>。</li>
+              <li><strong>做完即備份：</strong>喺 2FAS 加完核心戶口後，立即重新匯出 <span class="code-pill">.2fas</span> 備份覆蓋去 Home NAS！</li>
             </ul>
           </div>
 
@@ -2299,7 +2430,7 @@
             <h3>🐢 每次 2 分鐘・無痛清舊債</h3>
             <ul>
               <li>唔使一次過整理晒幾十個舊網店！</li>
-              <li>以後每當舊 Gmail 收到某間網店、外賣 App 或社交網站嘅電郵時，順手花 2 分鐘登入，將佢嘅電郵改成 <strong>Proton Pass 別名</strong>並換新密碼，幾個月後就自然全部升級完成。</li>
+              <li>以後每當舊 Gmail 收到某間網店、外賣 App 或社交網站嘅電郵時，順手花 2 分鐘登入，將佢嘅電郵改成 <strong>Proton Pass 別名</strong>、換新密碼，並順手開啟 <strong>Proton Pass 內置 2FA</strong>，幾個月後就自然全部升級完成。</li>
             </ul>
           </div>
         </div>
@@ -2317,14 +2448,14 @@
           <p>試下挑戰以下 5 條香港真實情境題，睇下大家識唔識避開所有陷阱！</p>
         </div>
 
-        <!-- INTERACTIVE MODULE 2: 5-SCENARIO QUIZ -->
+        <!-- INTERACTIVE MODULE 2: 6-SCENARIO QUIZ -->
         <div class="quiz-card">
           <div class="quiz-topbar">
             <div>
-              <strong style="font-size: 1.08rem;">🕵️ 5 大威脅實戰測試</strong>
+              <strong style="font-size: 1.08rem;">🕵️ 6 大實戰防騙測試</strong>
               <div style="font-size: 0.88rem; color: var(--text-muted);">每題揀一個最安全嘅做法，即刻有詳細解釋</div>
             </div>
-            <div class="quiz-score-pill" id="quizScoreBadge">得分：0 / 5</div>
+            <div class="quiz-score-pill" id="quizScoreBadge">得分：0 / 6</div>
           </div>
 
           <div class="quiz-list" id="quizContainer">
@@ -2417,7 +2548,8 @@
           label: "銀行 e-Banking",
           tierClass: "res-tier1",
           tierBadge: "第 1 層：夾萬電郵 (Vault Email)",
-          reason: "銀行涉及真金白銀，必須綁定你最機密、絕唔對外公開嘅 Proton Mail 核心地址，配合獨立強密碼同 2FAS，確保唔會受外界網站資料外洩影響。",
+          reason: "銀行涉及真金白銀，必須綁定你最機密、絕唔對外公開嘅 Proton Mail 核心地址，確保唔會受外界網站資料外洩影響。",
+          twoFaTip: "📱 獨立 2FAS App（或銀行官方流動保安編碼）",
           example: "mint.otter47@proton.me"
         },
         {
@@ -2427,6 +2559,7 @@
           tierClass: "res-tier2",
           tierBadge: "第 2 層：服務別名 (Service Alias)",
           reason: "網購平台最常寄推廣電郵，亦較常成為黑客攻擊目標。用 Proton Pass 生一個專屬別名，收單據一樣方便，日後有垃圾郵件隨時 1 秒熄掣。",
+          twoFaTip: "⚡ Proton Pass 內置 2FA 即可（自動複製驗證碼最順手）",
           example: "hktvmall.k9p2x@passmail.net"
         },
         {
@@ -2435,7 +2568,8 @@
           label: "Roblox / Steam / Discord",
           tierClass: "res-tier2",
           tierBadge: "第 2 層：服務別名 (Service Alias)",
-          reason: "遊戲同 Discord 係黑客同釣魚騙案嘅重災區！每個遊戲平台用獨立別名＋獨立密碼＋2FAS，就算其中一個帳號被針對，完全唔會連累屋企電郵或其他遊戲。",
+          reason: "遊戲同 Discord 係黑客同釣魚騙案嘅重災區！每個遊戲平台用獨立別名＋獨立密碼，就算其中一個帳號被針對，完全唔會連累屋企電郵。",
+          twoFaTip: "📱 獨立 2FAS App 或 Passkey（打機電腦高風險，主遊戲帳號建議用獨立 2FAS 鎖喺手機）",
           example: "roblox.m4t8q@passmail.net"
         },
         {
@@ -2445,6 +2579,7 @@
           tierClass: "res-tier3",
           tierBadge: "第 3 層：日常 / 舊 Gmail (Legacy Gmail)",
           reason: "學校老師、家長群組同通告屬於現實世界嘅人際聯絡，留喺用開嘅日常 Gmail 最方便，唔需要暴露你嘅夾萬電郵。",
+          twoFaTip: "📱 Google 主戶口開啟 Passkey（存 Proton Pass）＋ 獨立 2FAS App",
           example: "yourname.family@gmail.com"
         },
         {
@@ -2454,6 +2589,7 @@
           tierClass: "res-tier3",
           tierBadge: "第 3 層：日常 / 舊 Gmail (Legacy Gmail)",
           reason: "同親友分享相片、行程或聯絡用日常 Gmail 就好。只要記住將來唔好再用呢個 Gmail 註冊新網站或綁銀行。",
+          twoFaTip: "📱 Google 主戶口開啟 Passkey（存 Proton Pass）＋ 獨立 2FAS App",
           example: "yourname.family@gmail.com"
         },
         {
@@ -2463,6 +2599,7 @@
           tierClass: "res-tier2",
           tierBadge: "第 2 層：服務別名 (Service Alias)",
           reason: "商場或咖啡店免費 Wi-Fi 成日要你填 Email 先用到，之後會瘋狂寄廣告。用一個 Proton Pass 別名頂上，連完 Wi-Fi 甚至可以直接熄咗個別名！",
+          twoFaTip: "⚡ 唔需要開 2FA，用完隨時喺 Proton Pass 停用別名",
           example: "mallwifi.x7r3n@passmail.net"
         },
         {
@@ -2472,6 +2609,7 @@
           tierClass: "res-tier1",
           tierBadge: "第 1 層：夾萬電郵 (Vault Email)",
           reason: "政府服務同個人身份證資料屬於最高級別核心資產，應該綁定你嘅第 1 層 Proton Mail 夾萬電郵，穩妥又長久。",
+          twoFaTip: "📱 智方便官方 App 生物認證（如設額外電郵／驗證碼則用夾萬電郵＋獨立 2FAS）",
           example: "mint.otter47@proton.me"
         },
         {
@@ -2480,7 +2618,8 @@
           label: "Netflix / 外賣 App",
           tierClass: "res-tier2",
           tierBadge: "第 2 層：服務別名 (Service Alias)",
-          reason: "串流影音同外賣 App（Keeta / Foodpanda 等）都係商業服務，每個用獨立 Proton Pass 別名＋隨機密碼，安全又乾淨。",
+          reason: "串流影音同外賣 App（Keeta / Foodpanda 等）都係日常商業服務，每個用獨立 Proton Pass 別名＋隨機密碼，安全又乾淨。",
+          twoFaTip: "⚡ Proton Pass 內置 2FA 即可（日常登入方便唔麻煩）",
           example: "foodapp.w2v9c@passmail.net"
         }
       ];
@@ -2497,7 +2636,8 @@
           </h4>
           <p style="font-size: 0.96rem; color: var(--text-main);">${scenario.reason}</p>
           <div class="picker-example-box">
-            <strong>📌 示範電郵地址：</strong> <span class="code-pill">${scenario.example}</span>
+            <div style="margin-bottom: 6px;"><strong>📌 示範電郵地址：</strong> <span class="code-pill">${scenario.example}</span></div>
+            <div><strong>🔐 建議 2FA 放邊度：</strong> <span>${scenario.twoFaTip}</span></div>
           </div>
         `;
       }
@@ -2602,6 +2742,17 @@
           ],
           correct: 1,
           explanation: "滿分觀念！2FA 守得住大門，但守唔住你自己放隻木馬入屋偷「Cookie 手帶」。記住防 Cookie 劫持三大鐵則：絕不裝不明外掛、破解檔或奇怪擴充功能！"
+        },
+        {
+          tag: "情境 6 ・ Passkey 防假網 ＋ AI 變聲騙案",
+          question: "某日你收到自稱係屋企人嘅 WhatsApp 語音電話（把聲一模一樣），話急住過數又叫你㩒一條連結登入戶口；㩒入連結後，原本設定好嘅 Passkey 完全無彈出登入提示，你應該點做？",
+          options: [
+            "Passkey 壞咗啫，把聲真係屋企人，我手動打密碼同 6 位數驗證碼幫佢搞掂先。",
+            "立即提高警覺！Passkey 唔彈出代表條連結係假冒釣魚網；同時 AI 可以複製人聲，必須用「家庭暗號」或直接打返屋企人平時電話號碼核實！",
+            "將自己份身份證同銀行截圖貼入公開 AI 聊天機械人，叫 AI 幫我分析係咪騙案。"
+          ],
+          correct: 1,
+          explanation: "超級醒目！Passkey 死鎖正版網址，假網永遠觸發唔到；加上 AI 變聲騙案越嚟越多，用「家庭暗號」核實真人，同埋絕不向公開 AI 貼私隱，就萬無一失！"
         }
       ];
 
@@ -2688,13 +2839,13 @@
         quizSummary.classList.add("show");
         if (quizScore === quizData.length) {
           quizSummaryTitle.textContent = "🏆 滿分通關！屋企網絡安全守護神！";
-          quizSummaryText.textContent = "5 題全部答啱！你已經完全掌握防釣魚、防撞庫同防 Cookie 劫持嘅核心心法。";
-        } else if (quizScore >= 3) {
+          quizSummaryText.textContent = `${quizData.length} 題全部答啱！你已經完全掌握 Passkey、防釣魚、AI 暗號同防 Cookie 劫持嘅核心心法。`;
+        } else if (quizScore >= 4) {
           quizSummaryTitle.textContent = `👏 好叻呀！攞到 ${quizScore} / ${quizData.length} 分！`;
           quizSummaryText.textContent = "大部分陷阱都呃你唔到，可以再睇下啱啱答錯嗰幾題嘅解釋，再挑戰滿分！";
         } else {
           quizSummaryTitle.textContent = `💪 攞到 ${quizScore} / ${quizData.length} 分，繼續加油！`;
-          quizSummaryText.textContent = "唔緊要，實戰前先喺度中招係最好嘅練習！重溫一下上面 5 大威脅，再玩一次就一定識破！";
+          quizSummaryText.textContent = "唔緊要，實戰前先喺度中招係最好嘅練習！重溫一下上面 5 大威脅同 AI 防線，再玩一次就一定識破！";
         }
       }
 
@@ -2715,29 +2866,32 @@
             { id: "p1_3", text: "安裝 Proton Mail、Proton Pass 同 2FAS Auth" },
             { id: "p1_4", text: "喺 2FAS 關閉雲端同步 (iCloud Sync / Google Drive Sync)" },
             { id: "p1_5", text: "【必做】將 Proton Recovery Kit 同加密 .2fas 備份檔存入 Home NAS（與 Admin 確認）" },
-            { id: "p1_6", text: "【必做】寫好／印出 1 張「紙本救命紙」(Proton Recovery Phrase) 鎖喺屋企安全地方" }
+            { id: "p1_6", text: "【必做】寫好／印出 1 張「紙本救命紙」(Proton Recovery Phrase) 鎖喺屋企安全地方" },
+            { id: "p1_7", text: "屋企人一齊約定好一個「家庭暗號 (Family Safe-Word)」，防範 AI 變聲／視像詐騙" }
           ]
         },
         {
-          title: "🛑 Phase 2：第 1 星期・截斷舊習慣",
+          title: "🛑 Phase 2：第 1 星期・截斷舊習慣與裝置加固",
           items: [
-            { id: "p2_1", text: "喺手機（iPhone / Android）開啟 Proton Pass 自動填寫 (Autofill)" },
+            { id: "p2_1", text: "喺手機（iPhone / Android）開啟 Proton Pass 自動填寫與 Passkey 支援 (Autofill & Passkeys)" },
             { id: "p2_2", text: "（如有用電腦）喺 Chrome / Edge 安裝正版 Proton Pass 擴充功能" },
-            { id: "p2_3", text: "成功用 Proton Pass 嘅「服務別名＋強密碼」註冊至少 1 個新網站／App" }
+            { id: "p2_3", text: "【裝置加固】確認 Windows 日常帳戶為「標準使用者 (非管理員)」及 Android 已關閉瀏覽器／通訊 App 的「安裝不明應用程式 (.apk)」" },
+            { id: "p2_4", text: "成功用 Proton Pass 嘅「服務別名＋強密碼」（及內置 2FA，如網站支援）註冊至少 1 個新日常網站／App" }
           ]
         },
         {
-          title: "👑 Phase 3：第 2–4 星期・保護核心資產",
+          title: "👑 Phase 3：第 2–4 星期・保護核心資產 (Tier 1)",
           items: [
             { id: "p3_1", text: "將銀行 e-Banking、Apple ID / Google 主戶口、智方便轉用夾萬電郵或強密碼" },
-            { id: "p3_2", text: "將主要遊戲／社交帳號（如 Roblox / Steam / Discord）轉用 Proton Pass 別名並開啟 2FAS" },
-            { id: "p3_3", text: "新增完重要戶口嘅 2FA 後，立即重新匯出 .2fas 備份存入 Home NAS" }
+            { id: "p3_2", text: "喺支援 Passkey 嘅核心戶口（如 Apple ID / Google）開啟 Passkey 並存入 Proton Pass" },
+            { id: "p3_3", text: "將銀行、Proton 主戶口及主要遊戲帳號（Roblox / Steam / Discord）嘅 2FA 放入「獨立 2FAS App」（或開啟 Passkey）" },
+            { id: "p3_4", text: "喺獨立 2FAS 加完重要戶口後，立即重新匯出 .2fas 備份存入 Home NAS" }
           ]
         },
         {
           title: "🐢 Phase 4：日常習慣與每半年備份",
           items: [
-            { id: "p4_1", text: "每當舊 Gmail 收到舊網店電郵，順手花 2 分鐘轉成 Proton Pass 別名＋新密碼" },
+            { id: "p4_1", text: "每當舊 Gmail 收到舊網店電郵，順手花 2 分鐘轉成 Proton Pass 別名＋新密碼（日常網店可直接用 Proton Pass 內置 2FA）" },
             { id: "p4_2", text: "喺手機日曆設定「每半年一次 (6 個月)」提醒：重新匯出 .2fas 備份去 Home NAS" }
           ]
         }
