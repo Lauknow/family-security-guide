@@ -401,10 +401,10 @@
     .t-3 .threat-num { background: #ca8a04; }
     .t-4 .threat-num { background: #8b5cf6; }
     .t-5 .threat-num { background: #0891b2; }
+    .t-6 .threat-num { background: #2563eb; }
+    .threat-card.t-6 { border-top: 6px solid #2563eb; }
 
-    .threat-card h3 {
-      font-size: 1.15rem;
-      font-weight: 800;
+    .threat-top {
     }
 
     .threat-svg-box {
@@ -1023,6 +1023,91 @@
       color: var(--emerald-600);
       font-weight: 700;
       background: #ecfdf5;
+    }
+
+    /* Master Password & Alias Forwarding Subsections */
+    .guide-subcard {
+      background: #ffffff;
+      border-radius: var(--radius-xl);
+      border: 2px solid #cbd5e1;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .guide-subcard.pw-card {
+      border-color: #93c5fd;
+      background: linear-gradient(180deg, #eff6ff 0%, #ffffff 36%);
+    }
+
+    .guide-subcard.alias-card {
+      border-color: #5eead4;
+      background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 34%);
+    }
+
+    .memory-drill-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .drill-step {
+      background: #f8fafc;
+      border: 1.5px solid #dbeafe;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .drill-num {
+      background: var(--blue-600);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 0.84rem;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .alias-parts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .alias-part-box {
+      background: #ffffff;
+      border: 1.5px solid #99f6e4;
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .alias-part-badge {
+      display: inline-block;
+      background: var(--teal-600);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 900;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 8px;
+    }
+
+    .alias-part-box ol {
+      padding-left: 20px;
+      color: var(--text-main);
+      font-size: 0.94rem;
+      margin-top: 8px;
+    }
+
+    .alias-part-box li {
+      margin-bottom: 7px;
     }
 
     /* Interactive Module 1: Email Picker */
@@ -1671,6 +1756,18 @@
         grid-column: span 2;
       }
 
+      .memory-drill-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .alias-parts-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .alias-part-box.full-span {
+        grid-column: span 2;
+      }
+
       .cookie-flow {
         flex-direction: row;
         align-items: stretch;
@@ -1758,12 +1855,11 @@
       </a>
 
       <div class="nav-pills">
-        <a href="#threats" class="nav-pill">5大威脅</a>
-        <a href="#email-tiers" class="nav-pill">三層電郵</a>
-        <a href="#safety-net" class="nav-pill">2FAS與安全網</a>
+        <a href="#threats" class="nav-pill">6大威脅</a>
+        <a href="#email-tiers" class="nav-pill">三層電郵與別名</a>
+        <a href="#safety-net" class="nav-pill">密碼與2FA安全網</a>
         <a href="#migration" class="nav-pill">四階段搬屋</a>
-        <a href="#quiz" class="nav-pill">互動測驗</a>
-        <a href="#checklist" class="nav-pill">進度表</a>
+        <a href="#quiz" class="nav-pill">測驗與進度表</a>
       </div>
 
       <a href="#checklist" class="nav-progress-badge" id="navProgressBadge" title="跳到我的搬屋進度表">
@@ -1839,8 +1935,8 @@
       <div class="container">
         <div class="section-header">
           <span class="section-kicker kicker-rose">STEP 1 ・ 建立防騙心法</span>
-          <h2>認識 5 大常見網絡威脅 <span class="en-badge">5 Everyday Threats</span></h2>
-          <p>唔使背艱深電腦知識，只要認清黑客最常用嘅 5 種手法，屋企大人同小朋友都可以一眼識破！</p>
+          <h2>認識 6 大常見網絡威脅 <span class="en-badge">6 Everyday Threats</span></h2>
+          <p>唔使背艱深電腦知識，只要認清黑客最常用嘅 6 種手法，屋企大人同小朋友都可以一眼識破！</p>
         </div>
 
         <div class="threats-grid">
@@ -2024,6 +2120,23 @@
               因為 Proton Pass 同 2FAS 都攔唔住本機惡意程式偷 Cookie，所以必須嚴守下面嘅<strong>「防 Cookie 劫持三大鐵則」</strong>！
             </div>
           </article>
+
+          <!-- Threat 6: Overusing "Sign in with Google" (Gmail OAuth) -->
+          <article class="threat-card t-6" style="grid-column: 1 / -1;">
+            <div class="threat-top">
+              <span class="threat-num">6</span>
+              <h3>濫用「用 Google 帳戶登入」<span class="en-badge">Overusing Gmail OAuth</span></h3>
+            </div>
+            <div class="threat-box trick">
+              <span class="threat-box-title">🎭 點樣呃你與風險 (Why It Breaks Isolation)</span>
+              好多網站都有「一鍵用 Google 帳戶登入 <span class="en-badge">Sign in with Google</span>」。雖然方便，但每次撳落去都等於<strong>把你嘅真實 Gmail 地址直接交畀對方網站</strong>，徹底打破三層電郵隔離！如果幾間網站先後外洩資料，黑客好容易將你所有帳號串連起底；萬一 Google 主戶口被鎖，更會一次過失守所有網站；小朋友亦容易習慣亂按授權，中了<strong>惡意 OAuth 權限釣魚</strong>。
+            </div>
+            <div class="threat-box defend">
+              <span class="threat-box-title">🛡️ 點樣防範與安全解除綁定 (How to Defend &amp; Migrate Off)</span>
+              • <strong>除咗 Google 自家服務（YouTube / Android / 學校 Google Classroom）之外，其他網站一律改用「Tier 2 Proton Pass 別名＋獨立密碼」</strong>。<br>
+              • <strong>搬走舊綁定正確次序（切忌直接喺 Google 刪除連結，否則會鎖死戶口！）：</strong>① 先用 Google 登入該網站 → ② 喺網站設定改用<strong>新 Proton Pass 別名</strong>並設定<strong>獨立密碼</strong> → ③ 測試新別名＋密碼成功登入後，先至返 Google 帳戶 <span class="code-pill">安全性 → 第三方應用程式與服務連結</span> 刪除舊授權。
+            </div>
+          </article>
         </div>
 
         <!-- Dedicated Anti-Cookie Hijack Golden Rules Card -->
@@ -2173,6 +2286,107 @@
                 </tr>
               </tbody>
             </table>
+          </div>
+        </div>
+
+        <!-- NEW DEDICATED SUBSECTION A: HOW TO THINK OF A SECURE & MEMORABLE PROTON MASTER PASSWORD -->
+        <div class="guide-subcard pw-card" id="master-password-guide">
+          <span class="section-kicker kicker-blue" style="margin-bottom: 8px;">🔐 夾萬總鎖匙設計法</span>
+          <h3 style="font-size: 1.24rem; font-weight: 900; margin-bottom: 8px;">
+            如何構思極難破解又好記的 Proton 主密碼 <span class="en-badge">Master Password Passphrase</span>
+          </h3>
+          <p style="color: var(--text-muted); font-size: 0.96rem;">
+            其他幾十個網站嘅密碼全部交畀 Proton Pass 自動產生同記住，<strong>成世人你只需要用個腦記住呢一條「Proton 主密碼」</strong>！因為 Proton 採用零知識加密 <span class="en-badge">Zero-Access Encryption</span>，忘記主密碼又無救命紙會永久鎖死，所以千祈唔好用生日、電話或者常見密碼，要用<strong>「隨機詞組密碼法 <span class="en-badge">Passphrase Method</span>」</strong>：
+          </p>
+
+          <div class="formula-box" style="background: #dbeafe; border-color: #3b82f6; color: #1e40af;">
+            黃金公式：[ 4 個完全無關嘅日常英文字 ] + [ 隨機數字 ] + [ 符號 ]（總長度 20 字以上）
+          </div>
+
+          <p style="font-size: 0.94rem; color: var(--text-main); margin-bottom: 14px;">
+            🧠 <strong>超好記秘訣（畫面聯想法）：</strong>揀 4 個毫無關係嘅物件，喺腦入面想像一幅搞笑畫面！例如 <span class="code-pill">dimsum-rocket-umbrella-42#</span> —— 想像<strong>「一籠點心坐住火箭擔住把雨傘飛上天，號碼係 42#」</strong>，畫面越搞笑就越難忘記，而且黑客電腦要幾百年先破解到！
+          </p>
+
+          <div class="naming-table-wrap">
+            <table class="naming-table">
+              <thead>
+                <tr>
+                  <th>❌ 危險密碼（黑客幾秒就撞破）</th>
+                  <th>✅ 詞組主密碼（好記又有畫面・幾百年都破唔到）</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="bad-cell"><span class="code-pill">Chan1985!</span> / <span class="code-pill">HongKong#88</span><br><small>包含姓氏、出生年份或常見地名，AI 字典幾秒破解</small></td>
+                  <td class="good-cell"><span class="code-pill">dimsum-rocket-umbrella-42#</span><br><small>26 個字元・點心＋火箭＋雨傘＋42#，極易想像又超強</small></td>
+                </tr>
+                <tr>
+                  <td class="bad-cell"><span class="code-pill">P@ssw0rd2026</span><br><small>用 @ 代替 a、0 代替 o 係過時舊招，破解程式一早識</small></td>
+                  <td class="good-cell"><span class="code-pill">mango-bicycle-thunder-89!</span><br><small>25 個字元・芒果踩單車遇見行雷＋89!，大人小朋友都易記</small></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="memory-drill-grid">
+            <div class="drill-step">
+              <span class="drill-num">練習 1</span>
+              <div style="font-size: 0.92rem;"><strong>先寫落「紙本救命紙」：</strong>定好詞組後，第一時間同 12 個復原英文字一齊寫低鎖好，避免緊張打錯字。</div>
+            </div>
+            <div class="drill-step">
+              <span class="drill-num">練習 2</span>
+              <div style="font-size: 0.92rem;"><strong>唔睇紙盲打 3 次：</strong>連續兩日喺手機同電腦唔睇提示各打 3 次，肌肉記住咗就一世唔會忘記。</div>
+            </div>
+            <div class="drill-step">
+              <span class="drill-num">練習 3</span>
+              <div style="font-size: 0.92rem;"><strong>絕對一密碼一用：</strong>呢組詞組<strong>只可以用喺 Proton 主帳戶</strong>，千祈唔好攞去任何其他網站重用。</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- NEW DEDICATED SUBSECTION B: STEP-BY-STEP ALIAS CREATION & FORWARD TO GMAIL -->
+        <div class="guide-subcard alias-card" id="alias-forward-guide">
+          <span class="section-kicker kicker-teal" style="margin-bottom: 8px;">🎭 實戰圖解操作</span>
+          <h3 style="font-size: 1.24rem; font-weight: 900; margin-bottom: 8px;">
+            圖解步驟：點樣建立 Proton Pass 別名 (Alias) 並設定轉寄去 Gmail <span class="en-badge">Create Alias &amp; Forward to Gmail</span>
+          </h3>
+          <p style="color: var(--text-muted); font-size: 0.96rem;">
+            想用別名保護私隱，但又習慣打開平時用開嘅 <strong>Gmail</strong> 睇網購單據同送貨通知？完全無問題！只要做一次驗證，就可以自由選擇將每個別名轉寄去 <strong>Proton Mail</strong> 或者你嘅 <strong>Gmail</strong>：
+          </p>
+
+          <div class="alias-parts-grid">
+            <!-- Part 1 -->
+            <div class="alias-part-box">
+              <span class="alias-part-badge">Part 1 ・ 一次性準備</span>
+              <h4 style="font-size: 1.06rem; font-weight: 900; color: #134e4a;">加入並驗證你嘅 Gmail 轉寄信箱 <span class="en-badge">Verify Mailbox</span></h4>
+              <ol>
+                <li>打開 <strong>Proton Pass App</strong>（或網頁版 <span class="code-pill">pass.proton.me</span>），撳右下角／右上角個人頭像進入 <strong>Settings（設定）</strong>。</li>
+                <li>搵到 <strong>Aliases / Mailboxes（別名／轉寄信箱）</strong>，撳 <strong>Add mailbox（新增信箱）</strong>。</li>
+                <li>輸入你現有嘅 <span class="code-pill">@gmail.com</span> 電郵地址，然後撳 <strong>Continue</strong>。</li>
+                <li>打開你嘅 Gmail 收件箱，抄低 Proton 寄嚟嘅 <strong>6 位數驗證碼 <span class="en-badge">6-digit code</span></strong>，返去 Proton Pass 貼上並撳 <strong>Confirm</strong>（顯示 Verified 即完成！）。</li>
+              </ol>
+            </div>
+
+            <!-- Part 2 -->
+            <div class="alias-part-box">
+              <span class="alias-part-badge">Part 2 ・ 每日建立別名</span>
+              <h4 style="font-size: 1.06rem; font-weight: 900; color: #134e4a;">建立新別名並指定轉寄去 Gmail <span class="en-badge">Route to Gmail</span></h4>
+              <ol>
+                <li><strong>方法 A（註冊新網站時自動建立）：</strong>喺網站填 Email 格仔時，撳鍵盤上方 Proton Pass 提示 → 揀 <strong>Hide my email（隱藏我的電郵）</strong>。</li>
+                <li>撳開 <strong>Advanced options（進階選項）</strong>，喺 <strong>Forward to（轉寄至）</strong> 揀選啱啱驗證好嘅 <span class="code-pill">@gmail.com</span>（日常網購／會員）或 <span class="code-pill">@proton.me</span>（較重要戶口），再撳 <strong>Create &amp; AutoFill</strong>。</li>
+                <li><strong>方法 B（手動預先建立）：</strong>喺 Proton Pass 主畫面撳 <strong>「＋」→ Alias</strong>，自訂前綴字眼（例如 <span class="code-pill">hktvmall.otter42</span>），喺 <strong>Forwarded to</strong> 揀你嘅 Gmail，撳 <strong>Create alias</strong> 即可複製使用。</li>
+              </ol>
+            </div>
+
+            <!-- Part 3 -->
+            <div class="alias-part-box full-span" style="background: #f0fdfa;">
+              <span class="alias-part-badge">Part 3 ・ 隨時改轉寄或一鍵封鎖</span>
+              <h4 style="font-size: 1.06rem; font-weight: 900; color: #134e4a;">點樣修改轉寄信箱或「一鍵熄掣」擋垃圾郵件？ <span class="en-badge">Edit or 1-Click Kill Switch</span></h4>
+              <p style="font-size: 0.94rem; color: var(--text-main); margin-top: 6px;">
+                • <strong>隨時更改收信地點：</strong>喺 Proton Pass 搵返綠色間諜圖示嘅別名項目 → 撳右上角 <strong>Edit（編輯）</strong> → 喺 <span class="code-pill">Forwarded to</span> 隨時改為轉寄去 Proton Mail 或 Gmail，即刻生效。<br>
+                • <strong>遇到賣資料／狂寄廣告：</strong>只要喺該別名頁面將開關掣撥去 <strong>Disable（停用）</strong>，所有寄去呢個別名嘅電郵會即時被攔截，你嘅真實 Gmail 完全唔會再收到一封垃圾信！
+              </p>
+            </div>
           </div>
         </div>
 
@@ -2401,6 +2615,7 @@
             <h3>🏗️ 起好夾萬＋安全網</h3>
             <ul>
               <li>接受爸爸／Admin 嘅 Proton Family 邀請並建立夾萬電郵。</li>
+              <li>用「4 個無關英文字＋數字＋符號」設定高強度 <strong>Proton 主密碼 (Passphrase)</strong>，並喺 Proton Pass 加入驗證你嘅 <strong>Gmail 轉寄信箱</strong>。</li>
               <li>裝好 Proton Mail、Proton Pass 同 2FAS（關閉雲端同步）。</li>
               <li><strong>必做檢查站：</strong>將 Proton Recovery Kit 同 <span class="code-pill">.2fas</span> 備份存入 Home NAS，並寫好 1 張紙本救命紙。</li>
             </ul>
@@ -2430,7 +2645,7 @@
             <h3>🐢 每次 2 分鐘・無痛清舊債</h3>
             <ul>
               <li>唔使一次過整理晒幾十個舊網店！</li>
-              <li>以後每當舊 Gmail 收到某間網店、外賣 App 或社交網站嘅電郵時，順手花 2 分鐘登入，將佢嘅電郵改成 <strong>Proton Pass 別名</strong>、換新密碼，並順手開啟 <strong>Proton Pass 內置 2FA</strong>，幾個月後就自然全部升級完成。</li>
+              <li>以後每當舊 Gmail 收到舊網店、外賣 App 或社交網站電郵時，順手花 2 分鐘登入，將佢嘅電郵改成<strong>轉寄去 Gmail 嘅 Proton Pass 別名</strong>、換新密碼（並移除舊「用 Google 登入」授權），幾個月後就自然全部升級完成。</li>
             </ul>
           </div>
         </div>
@@ -2549,6 +2764,7 @@
           tierClass: "res-tier1",
           tierBadge: "第 1 層：夾萬電郵 (Vault Email)",
           reason: "銀行涉及真金白銀，必須綁定你最機密、絕唔對外公開嘅 Proton Mail 核心地址，確保唔會受外界網站資料外洩影響。",
+          forwardTip: "📬 直接收信於 Proton Mail 夾萬（唔經 Gmail 轉寄，零知識加密最私密）",
           twoFaTip: "📱 獨立 2FAS App（或銀行官方流動保安編碼）",
           example: "mint.otter47@proton.me"
         },
@@ -2559,6 +2775,7 @@
           tierClass: "res-tier2",
           tierBadge: "第 2 層：服務別名 (Service Alias)",
           reason: "網購平台最常寄推廣電郵，亦較常成為黑客攻擊目標。用 Proton Pass 生一個專屬別名，收單據一樣方便，日後有垃圾郵件隨時 1 秒熄掣。",
+          forwardTip: "📨 可設定 Forward to 轉寄去你嘅日常 Gmail（睇送貨單最就手）或 Proton Mail",
           twoFaTip: "⚡ Proton Pass 內置 2FA 即可（自動複製驗證碼最順手）",
           example: "hktvmall.k9p2x@passmail.net"
         },
@@ -2569,6 +2786,7 @@
           tierClass: "res-tier2",
           tierBadge: "第 2 層：服務別名 (Service Alias)",
           reason: "遊戲同 Discord 係黑客同釣魚騙案嘅重災區！每個遊戲平台用獨立別名＋獨立密碼，就算其中一個帳號被針對，完全唔會連累屋企電郵。",
+          forwardTip: "📬 建議 Forward to 轉寄去 Proton Mail（避免遊戲通知混入學校／日常 Gmail）",
           twoFaTip: "📱 獨立 2FAS App 或 Passkey（打機電腦高風險，主遊戲帳號建議用獨立 2FAS 鎖喺手機）",
           example: "roblox.m4t8q@passmail.net"
         },
@@ -2579,6 +2797,7 @@
           tierClass: "res-tier3",
           tierBadge: "第 3 層：日常 / 舊 Gmail (Legacy Gmail)",
           reason: "學校老師、家長群組同通告屬於現實世界嘅人際聯絡，留喺用開嘅日常 Gmail 最方便，唔需要暴露你嘅夾萬電郵。",
+          forwardTip: "📮 直接用日常 Gmail 收發（學校系統多數綁定真實學生／家長聯絡電郵）",
           twoFaTip: "📱 Google 主戶口開啟 Passkey（存 Proton Pass）＋ 獨立 2FAS App",
           example: "yourname.family@gmail.com"
         },
@@ -2589,6 +2808,7 @@
           tierClass: "res-tier3",
           tierBadge: "第 3 層：日常 / 舊 Gmail (Legacy Gmail)",
           reason: "同親友分享相片、行程或聯絡用日常 Gmail 就好。只要記住將來唔好再用呢個 Gmail 註冊新網站或綁銀行。",
+          forwardTip: "📮 直接用日常 Gmail 收發（人際通訊專用，唔再綁定商業網站登入）",
           twoFaTip: "📱 Google 主戶口開啟 Passkey（存 Proton Pass）＋ 獨立 2FAS App",
           example: "yourname.family@gmail.com"
         },
@@ -2599,6 +2819,7 @@
           tierClass: "res-tier2",
           tierBadge: "第 2 層：服務別名 (Service Alias)",
           reason: "商場或咖啡店免費 Wi-Fi 成日要你填 Email 先用到，之後會瘋狂寄廣告。用一個 Proton Pass 別名頂上，連完 Wi-Fi 甚至可以直接熄咗個別名！",
+          forwardTip: "📨 Forward to 轉寄去日常 Gmail（連完 Wi-Fi 隨時入 Proton Pass 一鍵停用）",
           twoFaTip: "⚡ 唔需要開 2FA，用完隨時喺 Proton Pass 停用別名",
           example: "mallwifi.x7r3n@passmail.net"
         },
@@ -2609,6 +2830,7 @@
           tierClass: "res-tier1",
           tierBadge: "第 1 層：夾萬電郵 (Vault Email)",
           reason: "政府服務同個人身份證資料屬於最高級別核心資產，應該綁定你嘅第 1 層 Proton Mail 夾萬電郵，穩妥又長久。",
+          forwardTip: "📬 直接收信於 Proton Mail 夾萬（最高私隱保護，唔經過第三方信箱）",
           twoFaTip: "📱 智方便官方 App 生物認證（如設額外電郵／驗證碼則用夾萬電郵＋獨立 2FAS）",
           example: "mint.otter47@proton.me"
         },
@@ -2619,6 +2841,7 @@
           tierClass: "res-tier2",
           tierBadge: "第 2 層：服務別名 (Service Alias)",
           reason: "串流影音同外賣 App（Keeta / Foodpanda 等）都係日常商業服務，每個用獨立 Proton Pass 別名＋隨機密碼，安全又乾淨。",
+          forwardTip: "📨 可設定 Forward to 轉寄去你嘅日常 Gmail（方便睇電子收據與優惠通知）",
           twoFaTip: "⚡ Proton Pass 內置 2FA 即可（日常登入方便唔麻煩）",
           example: "foodapp.w2v9c@passmail.net"
         }
@@ -2637,6 +2860,7 @@
           <p style="font-size: 0.96rem; color: var(--text-main);">${scenario.reason}</p>
           <div class="picker-example-box">
             <div style="margin-bottom: 6px;"><strong>📌 示範電郵地址：</strong> <span class="code-pill">${scenario.example}</span></div>
+            <div style="margin-bottom: 6px;"><strong>📨 轉寄去邊度：</strong> <span>${scenario.forwardTip}</span></div>
             <div><strong>🔐 建議 2FA 放邊度：</strong> <span>${scenario.twoFaTip}</span></div>
           </div>
         `;
@@ -2862,11 +3086,11 @@
           title: "🏗️ Phase 1：第 1 日・起好夾萬與防鎖死安全網",
           items: [
             { id: "p1_1", text: "接受爸爸／Admin 嘅 Proton Family 家庭邀請連結" },
-            { id: "p1_2", text: "用「2 個無關英文字＋隨機數字」建立夾萬電郵 (@proton.me)" },
-            { id: "p1_3", text: "安裝 Proton Mail、Proton Pass 同 2FAS Auth" },
+            { id: "p1_2", text: "用「2 個無關英文字＋隨機數字」建立夾萬電郵 (@proton.me)，並設計「4 個無關英文字＋數字＋符號」作為 Proton 主密碼 (Passphrase)" },
+            { id: "p1_3", text: "安裝 Proton Mail、Proton Pass 同 2FAS Auth，並喺 Proton Pass Settings 新增及驗證你嘅 Gmail 轉寄信箱 (Add & Verify Mailbox)" },
             { id: "p1_4", text: "喺 2FAS 關閉雲端同步 (iCloud Sync / Google Drive Sync)" },
             { id: "p1_5", text: "【必做】將 Proton Recovery Kit 同加密 .2fas 備份檔存入 Home NAS（與 Admin 確認）" },
-            { id: "p1_6", text: "【必做】寫好／印出 1 張「紙本救命紙」(Proton Recovery Phrase) 鎖喺屋企安全地方" },
+            { id: "p1_6", text: "【必做】寫好／印出 1 張「紙本救命紙」(Proton Recovery Phrase ＋ 主密碼提示) 鎖喺屋企安全地方" },
             { id: "p1_7", text: "屋企人一齊約定好一個「家庭暗號 (Family Safe-Word)」，防範 AI 變聲／視像詐騙" }
           ]
         },
